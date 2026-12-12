@@ -1,0 +1,13 @@
+{
+  "id": "deliver-yaml-only-gate",
+  "skill": "pragmatic-initiative-deliver",
+  "kind": "initiative-gate",
+  "spec": "docs/specs/customer-registration.md",
+  "allowed_paths": [
+    "docs/initiatives/customer-onboarding.md"
+  ],
+  "required_patterns": [
+    "privacy-review"
+  ],
+  "spec_status": "Review"
+}

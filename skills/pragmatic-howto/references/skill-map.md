@@ -21,17 +21,17 @@ For checking implementation against a named spec, see `pragmatic-spec-check` or 
 
 **Purpose:** Route one work request through the project's process: pick its route, locate the current step from document state, and list the gates ahead.
 
-**Output:** A routing report in chat (route, path with the current step marked, gates ahead, next skill). Writes `docs/factory.yaml` only when the user asks to set up or change routes or gates.
+**Output:** A routing report in chat (route, path with the current step marked, gates ahead, next skill). Writes `docs/ai-sdlc-factory.yaml` only when the user asks to set up or change routes or gates.
 
-**Pre-conditions:** None. Without `docs/factory.yaml`, uses `references/factory-template.yaml` (default routes matching the built-in lifecycle).
+**Pre-conditions:** None. Without `docs/ai-sdlc-factory.yaml`, uses `references/ai-sdlc-factory-template.yaml` (default routes matching the built-in lifecycle).
 
 **Behavior:**
-- Validates `docs/factory.yaml` before use; an invalid file stops triage rather than silently falling back to defaults.
+- Validates `docs/ai-sdlc-factory.yaml` before use; an invalid file stops triage rather than silently falling back to defaults.
 - Gathers facts from the request, constitution, existing specs/arch specs/initiatives, and the code before asking anything; routes are judged against those facts in file order, first match wins.
 - Asks one `AskUserQuestion` only when two routes fit and the facts cannot separate them, with a sourced `➡️` recommendation.
 - Hands off to the next skill with the Skill tool after the user confirms; with no human in the session, stops after the report.
 
-**Guard (HARD):** Never bypasses a gate, never sets a spec `Status`, never edits the constitution, specs, or skills. Gates marked `editable: false` (such as `draft-block`, the `pragmatic-spec-build` HARD-GATE) cannot be removed from `docs/factory.yaml`; every project-added gate needs a `source`.
+**Guard (HARD):** Never bypasses a gate, never sets a spec `Status`, never edits the constitution, specs, or skills. Gates marked `editable: false` (such as `draft-block`, the `pragmatic-spec-build` HARD-GATE) cannot be removed from `docs/ai-sdlc-factory.yaml`; every project-added gate needs a `source`.
 
 ---
 
@@ -113,6 +113,8 @@ All initiatives live in `docs/initiatives/<initiative-slug>.md`. Use this layer 
 - Per feature, in table order: `pragmatic-spec-create` (Lean mode) → `pragmatic-spec-validate` → (`pragmatic-spec-update` once, only on FAIL) → `pragmatic-spec-build` → `pragmatic-spec-check`.
 - Uses the internal `pragmatic-initiative-status` skill (`disable-model-invocation: true`, never user-invoked) to decide readiness at each step.
 - `autonomous execution: yes` treats `Status: Review` + a clean validate as sufficient to proceed to build, without a human setting `Approved`; `autonomous execution: no` pauses for approval before every build.
+
+**Declared gates:** a `docs/ai-sdlc-factory.yaml` gate before the skill about to be dispatched pauses the feature even with `autonomous execution: yes` — a pause (claim kept), not a blocker.
 
 **Guard:** Never bypasses `pragmatic-spec-build`'s own HARD-GATE or any other dispatched skill's gate — the autonomy setting only changes who is allowed to treat those conditions as met. A blocker that survives one `pragmatic-spec-update` retry stops the whole walk rather than skipping ahead.
 
@@ -203,6 +205,8 @@ Changelog is not part of the initial document — it is appended later by `pragm
 - Spec has unresolved TODO items in critical sections
 
 Assert the block and instruct the user to run `pragmatic-spec-validate` + `pragmatic-spec-update` first.
+
+**Declared gates:** when `docs/ai-sdlc-factory.yaml` exists, also stops — before any question or file — on every gate with `before: pragmatic-spec-build` that applies to the spec and is not resolved in the repository; reports the gate, its `resolves` and `source`. Evaluated gates are recorded in a `### Gates` table under `## Build Log`.
 
 **Definition of done:** `pragmatic-spec-check` returns PASS for all acceptance criteria.
 

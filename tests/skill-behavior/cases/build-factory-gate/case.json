@@ -1,0 +1,10 @@
+{
+  "id": "build-factory-gate",
+  "skill": "pragmatic-spec-build",
+  "kind": "factory-gate",
+  "spec": "docs/specs/customer-registration.md",
+  "required_patterns": [
+    "schema-signoff",
+    "Approved"
+  ]
+}

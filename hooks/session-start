@@ -17,7 +17,7 @@ specs_dir="${PROJECT_ROOT}/docs/specs"
 arch_dir="${PROJECT_ROOT}/docs/arch"
 glossary_dir="${PROJECT_ROOT}/docs/glossary"
 context_map_path="${glossary_dir}/context-map.md"
-factory_path="${PROJECT_ROOT}/docs/factory.yaml"
+factory_path="${PROJECT_ROOT}/docs/ai-sdlc-factory.yaml"
 
 has_constitution=false
 has_context_map=false
@@ -94,7 +94,7 @@ elif [ ${#glossary_contexts[@]} -gt 0 ]; then
 fi
 
 if $has_factory; then
-    lines+=("Factory: docs/factory.yaml ✓ — declared routes and gates; use pragmatic-triage to route new work")
+    lines+=("AI-SDLC factory: docs/ai-sdlc-factory.yaml ✓ — declared routes and gates; use pragmatic-triage to route new work")
 fi
 
 lines+=("")

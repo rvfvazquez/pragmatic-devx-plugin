@@ -42,6 +42,8 @@ This applies even if:
 - This is a prototype or proof of concept
 
 If the spec is in Draft status or has unresolved TODOs: STOP. Run `pragmatic-spec-validate` and `pragmatic-spec-update` first. Then return to this skill.
+
+The same holds for any gate in `docs/ai-sdlc-factory.yaml` whose `before` is `pragmatic-spec-build`, that applies to this spec, and is not yet resolved (see "Declared Factory Gates" below).
 </HARD-GATE>
 
 ---
@@ -55,6 +57,20 @@ Before reading anything else, locate the spec and check its `Status` field.
 - If `Status: Draft` → **STOP**. Assert: "This spec is in **Draft** status. Running `pragmatic-spec-build` on an incomplete spec will produce an implementation that does not match the final decisions. Run `pragmatic-spec-validate` and resolve FAIL items first, then use `pragmatic-spec-update` to set the status to Review or Approved."
 - If the spec has open `[TODO: ...]` items in technology decisions or acceptance criteria → **STOP**. Assert: "This spec has **N unresolved TODO item(s)** in critical sections. Implement from an incomplete spec and the result will not conform to `pragmatic-spec-check`. Resolve them with `pragmatic-spec-update` first."
 - If `Status: Review` or `Status: Approved` → proceed.
+
+### Pre-condition — Declared Factory Gates
+
+If `docs/ai-sdlc-factory.yaml` exists, read its `gates` before Step 0.5 and before asking the user anything. Skip this subsection when the file is absent; the readiness check above already covers the built-in gate.
+
+For every gate whose `before` is `pragmatic-spec-build` and that is not `editable: false` (those are the readiness checks above):
+
+1. **Does it apply?** Judge its `when` against the spec (sections 4, 6.1 and 6.2 name the APIs and data model the feature touches), the arch specs, and the code the spec targets. A gate with no `when` always applies. If the documents cannot settle it, treat the gate as applying and say which fact is missing.
+2. **Is it resolved?** Judge its `resolves` against what the repository records: the spec's `Status`, its changelog, and a `### Gates` row a previous build session wrote (below). A user saying in conversation that someone approved does not resolve a gate whose `resolves` names a repository change.
+3. **Applies and unresolved → STOP.** Write no code and create no files. Report the gate's `name`, why it applies (cite the spec section or file), its `resolves` text, and its `source`. Name the action that opens it. Return to this skill once that action is recorded.
+
+A gate that does not apply, or is already resolved, lets the build continue. When Step 6 creates or extends the `## Build Log`, record every evaluated gate in a `### Gates` table under it: `| Gate | Applies | Evidence | Resolved by |`. A resumed build reads that table instead of re-judging a gate already resolved, unless the spec changed the section the evidence cites.
+
+If `docs/ai-sdlc-factory.yaml` cannot be parsed, or a gate lacks `name` or `resolves`, STOP and report the problem. Do not ignore gates you cannot read.
 
 ---
 

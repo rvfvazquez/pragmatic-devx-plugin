@@ -1,4 +1,4 @@
-# docs/factory.yaml — Pragmatic DevX factory definition
+# docs/ai-sdlc-factory.yaml — Pragmatic DevX AI-SDLC factory definition
 #
 # Declares how work moves through this project: which path each kind of
 # request takes (routes) and where work must stop for a human (gates).
@@ -51,6 +51,11 @@ routes:
 #   resolves: the human action that opens the gate, recorded in the repo
 #   source:   where the rule comes from (a constitution section or a skill)
 #   editable: false marks a gate built into a skill; a project cannot remove it
+#
+# Enforcement: pragmatic-spec-build stops on any applicable, unresolved gate
+# with `before: pragmatic-spec-build`, and pragmatic-initiative-deliver pauses
+# on gates before the skill it is about to dispatch, even in autonomous mode.
+# Gates before other steps are reported by pragmatic-triage, not yet enforced.
 gates:
   - name: draft-block
     when: The spec Status is Draft, or a critical section has an open [TODO].

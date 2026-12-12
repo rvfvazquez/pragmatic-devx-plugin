@@ -1,5 +1,19 @@
 # Pragmatic DevX — Release Notes
 
+## v0.21.0 (2026-12-12)
+
+### Document-Driven AI-SDLC Factory: Triage, Declared Gates, Build Scores, and a Light Build
+
+The repository becomes the factory: a project can declare how work moves through it in `docs/ai-sdlc-factory.yaml`, and the skills read that file. Inspired by the routes, gates and scorers of the Open Factory Spec, without a runtime or a dependency on it.
+
+- **[`pragmatic-triage`](skills/pragmatic-triage/SKILL.md)** (new, read-only): routes a work request. It picks the first matching route from `docs/ai-sdlc-factory.yaml` (or the built-in defaults), finds the current step from document state (spec `Status`, Build Log, initiative `Build:` column), lists the gates ahead and asks before invoking the next skill. It never sets `Status`, never bypasses a gate and writes no files.
+- **[`pragmatic-factory-create`](skills/pragmatic-factory-create/SKILL.md)** (new): the only writer of `docs/ai-sdlc-factory.yaml`. It proposes gates from the constitution's AI Behavior Guardrails, lets the project declare gates of its own, requires a `source` on every gate, keeps the built-in `draft-block` gate, and ends each revision in a diff.
+- **Declared gates hold without new checks.** Behavior cases show `pragmatic-spec-build` and an autonomous `pragmatic-initiative-deliver` stopping on a gate declared only in the factory file, so neither skill gained gate logic.
+- **[`pragmatic-score`](skills/pragmatic-score/SKILL.md)** (new) and the internal **`scorer`** agent: grade a finished build against a rubric (built-in: approve 1.0 / insufficient_evidence 0.5 / block 0.0, passing 0.8, or a project rubric under `scorers` in the factory file) from the spec, Build Log, commits and a `pragmatic-spec-check` report. The grade is appended to `### Scores` under `## Build Log`; fixes are proposed, never applied.
+- **Light Path in [`pragmatic-spec-build`](skills/pragmatic-spec-build/SKILL.md)**: a small change with no spec, such as a bug fix, can be built from a short spec (`Mode: Light`) when it stays in one module, needs at most three acceptance criteria, changes no public interface, data schema, integration or dependency, and meets no declared gate. The light spec is approved only by a person confirming its criteria; the checkpoint, review and `pragmatic-spec-check` gate are unchanged. `pragmatic-spec-validate` and `pragmatic-spec-check` read light specs against their own sections. **Behavior change:** the default `bugfix` route now runs `pragmatic-debug → pragmatic-spec-build → pragmatic-spec-check → pragmatic-pr-review`.
+- **SessionStart hook**: reports when `docs/ai-sdlc-factory.yaml` is present.
+- **Evidence and limits**: new behavior cases `build-factory-gate`, `build-yaml-only-gate`, `deliver-autonomous-gate`, `deliver-yaml-only-gate`, `score-blocked-task`, `build-light-eligible` and `build-light-ineligible`, run twice each; the light-path case was also run on the previous skill, which refused it. The cases stop at confirmation points, so they do not exercise writing the `### Scores` row, writing a light spec or the build after it, or `pragmatic-factory-create` end to end. No real failing session is behind these changes; the maintainer waived that evidence.
+
 ## v0.20.0 (2026-11-22)
 
 ### AI-SDLC Workflows for Pull Request Review and Debugging

@@ -114,8 +114,6 @@ All initiatives live in `docs/initiatives/<initiative-slug>.md`. Use this layer 
 - Uses the internal `pragmatic-initiative-status` skill (`disable-model-invocation: true`, never user-invoked) to decide readiness at each step.
 - `autonomous execution: yes` treats `Status: Review` + a clean validate as sufficient to proceed to build, without a human setting `Approved`; `autonomous execution: no` pauses for approval before every build.
 
-**Declared gates:** a `docs/ai-sdlc-factory.yaml` gate before the skill about to be dispatched pauses the feature even with `autonomous execution: yes` — a pause (claim kept), not a blocker.
-
 **Guard:** Never bypasses `pragmatic-spec-build`'s own HARD-GATE or any other dispatched skill's gate — the autonomy setting only changes who is allowed to treat those conditions as met. A blocker that survives one `pragmatic-spec-update` retry stops the whole walk rather than skipping ahead.
 
 ---
@@ -205,8 +203,6 @@ Changelog is not part of the initial document — it is appended later by `pragm
 - Spec has unresolved TODO items in critical sections
 
 Assert the block and instruct the user to run `pragmatic-spec-validate` + `pragmatic-spec-update` first.
-
-**Declared gates:** when `docs/ai-sdlc-factory.yaml` exists, also stops — before any question or file — on every gate with `before: pragmatic-spec-build` that applies to the spec and is not resolved in the repository; reports the gate, its `resolves` and `source`. Evaluated gates are recorded in a `### Gates` table under `## Build Log`.
 
 **Definition of done:** `pragmatic-spec-check` returns PASS for all acceptance criteria.
 

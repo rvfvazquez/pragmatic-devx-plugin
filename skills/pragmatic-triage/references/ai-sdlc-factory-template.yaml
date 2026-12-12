@@ -52,10 +52,10 @@ routes:
 #   source:   where the rule comes from (a constitution section or a skill)
 #   editable: false marks a gate built into a skill; a project cannot remove it
 #
-# Enforcement: pragmatic-spec-build stops on any applicable, unresolved gate
-# with `before: pragmatic-spec-build`, and pragmatic-initiative-deliver pauses
-# on gates before the skill it is about to dispatch, even in autonomous mode.
-# Gates before other steps are reported by pragmatic-triage, not yet enforced.
+# pragmatic-triage reports which gates apply before each remaining step.
+# Gates marked `editable: false` are enforced by the skill they come from.
+# A project gate is a declared rule: keep the rule itself in the document its
+# `source` names, so every skill that reads that document honors it.
 gates:
   - name: draft-block
     when: The spec Status is Draft, or a critical section has an open [TODO].

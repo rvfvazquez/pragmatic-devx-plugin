@@ -1,11 +1,11 @@
 ---
 name: pragmatic-triage
-description: This skill should be used when the user hands over a piece of work and asks where to start or which path it should take — "triage this request", "where should this work go", "what's the right process for this", "does this need a spec or can we just fix it?", "route this through our process", "what is the next step for X", "pick the path for this ticket" — or asks to set up or change the project's routes and gates in docs/ai-sdlc-factory.yaml. Classifies the request from discovered facts, picks a route from docs/ai-sdlc-factory.yaml (or the built-in defaults), locates the current step from document state, and lists the gates ahead before handing off to the first skill.
+description: This skill should be used when the user hands over a piece of work and asks where to start or which path it should take — "triage this request", "where should this work go", "what's the right process for this", "does this need a spec or can we just fix it?", "route this through our process", "what is the next step for X", "pick the path for this ticket". Classifies the request from discovered facts, picks a route from docs/ai-sdlc-factory.yaml (or the built-in defaults), locates the current step from document state, and lists the gates ahead before handing off to the first skill.
 ---
 
 # Triage a work request
 
-Decide which path a request takes through this project, where on that path it already is, and which human gates lie ahead. Then hand off to the next skill. Triage writes no code and no spec; its only file is `docs/ai-sdlc-factory.yaml`, and only on explicit request.
+Decide which path a request takes through this project, where on that path it already is, and which human gates lie ahead. Then hand off to the next skill. Triage writes no files: no code, no spec, and not `docs/ai-sdlc-factory.yaml`, which `pragmatic-factory-create` owns.
 
 <HARD-GATE>
 Triage never bypasses a gate. It does not set a spec `Status`, approve anything on a human's behalf, or skip a step because a route makes it look unnecessary. Gates built into dispatched skills (such as the `pragmatic-spec-build` HARD-GATE) apply whether or not `docs/ai-sdlc-factory.yaml` lists them.
@@ -14,7 +14,7 @@ Triage never bypasses a gate. It does not set a spec `Status`, approve anything 
 ## Step 1 — Load the factory definition
 
 1. Read `docs/ai-sdlc-factory.yaml` if it exists.
-2. If it does not exist, use the defaults in `references/ai-sdlc-factory-template.yaml` and say so in one line: "No docs/ai-sdlc-factory.yaml — using the default routes." Do not create the file unless the user asks (Step 6).
+2. If it does not exist, use the defaults in `references/ai-sdlc-factory-template.yaml` and say so in one line: "No docs/ai-sdlc-factory.yaml — using the default routes." Do not create the file; if the user wants one, hand off to `pragmatic-factory-create`.
 3. Validate what you loaded before using it:
    - `schemaVersion` is `"0.1"`.
    - Every route has `name`, `when`, and a non-empty `path`.
@@ -23,7 +23,7 @@ Triage never bypasses a gate. It does not set a spec `Status`, approve anything 
    - Every gate the project added (anything not `editable: false`) has `source`.
    - The `editable: false` gates from the template are present and unchanged.
 
-   On any failure, report each problem with its location and stop. Do not fall back to the defaults silently: an invalid factory definition is a decision for the user (fix it, or run with defaults this once).
+   On any failure, report each problem with its location and stop. Do not fall back to the defaults silently: an invalid factory definition is a decision for the user (fix it with `pragmatic-factory-create`, or run with defaults this once).
 
 ## Step 2 — Gather facts before asking anything
 
@@ -42,7 +42,7 @@ Ask nothing in this step.
 Evaluate routes in file order. The first route whose `when` holds against the Step 2 facts is the route. For each route you skip on the way, keep one short reason; you will show the decisive ones.
 
 - When two routes fit and the facts cannot separate them (for example, a "bug" whose fix needs a new API contract), ask one `AskUserQuestion` with the candidates. Mark the recommended answer `➡️` and ground it in a fact from Step 2, a rule in the constitution, or the route order — never in an unsourced preference.
-- When no route fits, say so, name the closest route and why it does not fit, and suggest adding a route to `docs/ai-sdlc-factory.yaml`. Do not force a match.
+- When no route fits, say so, name the closest route and why it does not fit, and suggest adding a route with `pragmatic-factory-create`. Do not force a match.
 - A request that names a specific skill or document action ("validate docs/specs/x.md") is already routed: confirm the step and continue at Step 4.
 
 ## Step 4 — Locate the current step from document state
@@ -75,16 +75,9 @@ Next: <skill> on <document or input>
 
 - List every gate whose `before` is a remaining step. For each, say whether its `when` holds, does not hold, or cannot be judged yet, and why. "Cannot tell yet" is valid: for instance, whether a feature touches the schema may only be known after its spec exists.
 - When a gate applies and is unresolved, the next action is what resolves it, not the guarded step.
-- Ask the user to confirm the route and the next step. On confirmation, invoke that skill with the Skill tool and let it run with its own guards. If the user corrects the route, use theirs and mention which `when` might need rewording in `docs/ai-sdlc-factory.yaml`.
+- Ask the user to confirm the route and the next step. On confirmation, invoke that skill with the Skill tool and let it run with its own guards. If the user corrects the route, use theirs and mention which `when` might need rewording with `pragmatic-factory-create`.
 - In a harness with no `AskUserQuestion` or no human in the session, stop after the report: triage does not start the next skill on its own.
 
-## Step 6 — Create or change docs/ai-sdlc-factory.yaml (only on request)
+## Changing routes or gates
 
-When the user asks to set up or change routes or gates:
-
-1. Without a file: start from `references/ai-sdlc-factory-template.yaml`. With one: start from its current content.
-2. Propose the change as a diff. Keep every `editable: false` gate unchanged. Every gate the project adds needs `source` pointing at the constitution section (or other project document) that holds the rule. If the rule is not written anywhere yet, recommend recording it first with `pragmatic-project-constitution-update`.
-3. Re-run the Step 1 validation on the proposed content.
-4. Write `docs/ai-sdlc-factory.yaml` only after explicit confirmation.
-
-Triage never edits the constitution, specs, or skills itself.
+When the user asks to set up, inspect, or change routes or gates, hand off to `pragmatic-factory-create`. Triage never edits the factory file, the constitution, specs, or skills.

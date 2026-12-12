@@ -82,7 +82,8 @@ When the user hands over a piece of work without knowing which lifecycle it belo
 
 | Skill | When to invoke |
 |---|---|
-| `pragmatic-triage` | A work request with no obvious entry point, "what's the next step for X", or setting up/changing `docs/ai-sdlc-factory.yaml` |
+| `pragmatic-triage` | A work request with no obvious entry point, or "what's the next step for X" |
+| `pragmatic-factory-create` | Set up or change `docs/ai-sdlc-factory.yaml` — routes, and gates derived from constitution guardrails |
 
 ## Reverse Engineering Entry Point
 
@@ -149,6 +150,7 @@ Before creating or updating any spec or arch spec, check whether `docs/constitut
 | User says… | Invoke |
 |---|---|
 | "triage this request" / "does this need a spec or just a fix?" / "what's the next step for X?" | `pragmatic-triage` |
+| "set up our AI-SDLC factory" / "add a gate before build" / "turn guardrails into gates" | `pragmatic-factory-create` |
 | "create a spec for X" | `pragmatic-spec-create` |
 | "is this spec ready?" / "validate the spec" | `pragmatic-spec-validate` |
 | "update the spec" / "add a requirement" | `pragmatic-spec-update` |

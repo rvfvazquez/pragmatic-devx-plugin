@@ -2,9 +2,9 @@
 #
 # Declares how work moves through this project: which path each kind of
 # request takes (routes) and where work must stop for a human (gates).
-# Read by pragmatic-triage. Optional: without this file, pragmatic-triage
-# uses the default routes and gates below, which match the plugin's
-# built-in lifecycle.
+# Written by pragmatic-factory-create, read by pragmatic-triage.
+# Optional: without this file, pragmatic-triage uses the default routes and
+# gates below, which match the plugin's built-in lifecycle.
 #
 # The constitution stays the source of project-wide rules. Every gate a
 # project adds names the constitution section it comes from in `source`.
@@ -69,4 +69,4 @@ gates:
   #   when: The change modifies a database schema or a public API contract.
   #   before: pragmatic-spec-build
   #   resolves: A human sets the spec Status to Approved in a reviewed pull request.
-  #   source: docs/constitution.md#ai-behavior-guardrails
+  #   source: docs/constitution.md#5-ai-behavior-guardrails

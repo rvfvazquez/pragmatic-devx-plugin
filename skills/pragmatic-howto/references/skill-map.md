@@ -21,7 +21,7 @@ For checking implementation against a named spec, see `pragmatic-spec-check` or 
 
 **Purpose:** Route one work request through the project's process: pick its route, locate the current step from document state, and list the gates ahead.
 
-**Output:** A routing report in chat (route, path with the current step marked, gates ahead, next skill). Writes `docs/ai-sdlc-factory.yaml` only when the user asks to set up or change routes or gates.
+**Output:** A routing report in chat (route, path with the current step marked, gates ahead, next skill). Writes no files; hands off to `pragmatic-factory-create` to set up or change routes or gates.
 
 **Pre-conditions:** None. Without `docs/ai-sdlc-factory.yaml`, uses `references/ai-sdlc-factory-template.yaml` (default routes matching the built-in lifecycle).
 
@@ -32,6 +32,24 @@ For checking implementation against a named spec, see `pragmatic-spec-check` or 
 - Hands off to the next skill with the Skill tool after the user confirms; with no human in the session, stops after the report.
 
 **Guard (HARD):** Never bypasses a gate, never sets a spec `Status`, never edits the constitution, specs, or skills. Gates marked `editable: false` (such as `draft-block`, the `pragmatic-spec-build` HARD-GATE) cannot be removed from `docs/ai-sdlc-factory.yaml`; every project-added gate needs a `source`.
+
+---
+
+### pragmatic-factory-create
+
+**Purpose:** Create or revise `docs/ai-sdlc-factory.yaml` — the project's routes and gates. The only skill that writes this file.
+
+**Output:** `docs/ai-sdlc-factory.yaml`
+
+**Pre-conditions:** `docs/constitution.md` loaded if present (gates derive from its section 5, AI Behavior Guardrails). Without it, offers `pragmatic-project-constitution` first, or continues with routes and built-in gates only.
+
+**Behavior:**
+- Creation starts from `../pragmatic-triage/references/ai-sdlc-factory-template.yaml`; revision starts from the current file and ends in a diff.
+- Proposes a gate before `pragmatic-spec-build` for each guardrail a spec can show (schema, API contract, external integration, security control); guardrails visible only while coding stay in-session asks.
+- One `AskUserQuestion` call: which gates, how a gate is resolved (➡️ spec `Status: Approved` in a reviewed PR), and whether to keep the default routes.
+- Validates the draft (schema version, known skills in every path, unique names, `source` documents that state the rule, `editable: false` gates intact) and writes only after confirmation.
+
+**Guard:** Never adds a gate whose `source` does not state its rule — routes the rule to `pragmatic-project-constitution-update` first. Never removes or weakens an `editable: false` gate. Never edits the constitution, specs, or skills.
 
 ---
 

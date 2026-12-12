@@ -19,6 +19,7 @@ Pragmatic DevX is an AI-SDLC plugin for planning, specs and architecture, spec-d
 |---|---|
 | [`pragmatic-howto`](#pragmatic-howto) | Skill map and workflow guide — where to start |
 | [`pragmatic-triage`](#pragmatic-triage) | Route a work request: pick its path from `docs/ai-sdlc-factory.yaml`, locate the current step, list the gates ahead |
+| [`pragmatic-factory-create`](#pragmatic-factory-create) | Declare or revise the project's AI-SDLC routes and gates in `docs/ai-sdlc-factory.yaml`, deriving gates from constitution guardrails |
 | [`pragmatic-initiative-create`](#pragmatic-initiative-create) | Chart a multi-feature breakdown for a problem too big for one spec |
 | [`pragmatic-initiative-deliver`](#pragmatic-initiative-deliver) | Walk an existing initiative's breakdown to delivery |
 | [`pragmatic-project-constitution`](#pragmatic-project-constitution) | Create the project-wide constitution (tech stack, security baseline, guardrails) |
@@ -383,7 +384,27 @@ Routes one work request through the project's process. Reads `docs/ai-sdlc-facto
 
 Claude finds no spec for SSO, sees the change adds a new authentication contract, picks the `feature` route, reports `pragmatic-spec-create` as the next step, and lists the gates ahead (the built-in `draft-block`, plus any project gate such as a contract sign-off). It starts `pragmatic-spec-create` only after you confirm.
 
-Triage never bypasses a gate, never sets a spec `Status`, and writes only `docs/ai-sdlc-factory.yaml`, only when you ask it to set up or change routes or gates.
+Triage never bypasses a gate, never sets a spec `Status`, and writes no files. To set up or change routes or gates, it hands off to `pragmatic-factory-create`.
+
+---
+
+### `pragmatic-factory-create`
+
+Creates or revises `docs/ai-sdlc-factory.yaml`, the file `pragmatic-triage` reads. It starts from the default routes, reads the constitution's AI Behavior Guardrails, and proposes a gate for each guardrail a spec can show (schema, API contract, external integration, security control), each with a `source` pointing to the rule. Guardrails that only surface while coding, such as adding a library, stay in-session asks. A gate whose rule is not written anywhere is routed to `pragmatic-project-constitution-update` first.
+
+**Triggers when you say things like:**
+- "Set up our AI-SDLC factory"
+- "Turn our constitution guardrails into gates"
+- "Add a gate before build when the schema changes"
+- "Add a route for hotfixes"
+
+**Example:**
+
+> You: "Set up the factory for this project."
+
+Claude finds two guardrails in the constitution that a spec can show (schema changes, public API changes) and one that cannot (new dependencies). It proposes `schema-signoff` and `api-contract-signoff` gates before `pragmatic-spec-build`, resolved when a human sets the spec to `Approved` in a reviewed pull request, keeps the default routes, validates the file, and writes it after you confirm.
+
+It never edits the constitution or specs, never removes the built-in `draft-block` gate, and never adds a gate without a written rule behind it.
 
 ---
 
@@ -766,6 +787,8 @@ pragmatic-devx-plugin/
 ├── skills/
 │   ├── pragmatic-pr-review/       # GitHub PR review and specialist guidance
 │   ├── pragmatic-debug/           # Failure reproduction and diagnosis
+│   ├── pragmatic-factory-create/
+│   │   └── SKILL.md               # Writes docs/ai-sdlc-factory.yaml (routes and gates)
 │   ├── pragmatic-triage/
 │   │   ├── SKILL.md               # Routes a request through docs/ai-sdlc-factory.yaml
 │   │   └── references/

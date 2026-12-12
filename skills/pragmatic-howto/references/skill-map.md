@@ -226,6 +226,24 @@ Assert the block and instruct the user to run `pragmatic-spec-validate` + `pragm
 
 ---
 
+### pragmatic-score
+
+**Purpose:** Grade a completed `pragmatic-spec-build` run against a rubric (LLM-as-a-judge), using only evidence recorded in the repository.
+
+**Output:** One row appended to `### Scores` under the spec's `## Build Log` (date, rubric, label, score, passing score, revision, judge, evidence), plus improvement proposals in chat when below passing.
+
+**Pre-conditions:** Spec has a `## Build Log`. Rubric from a `scorers` entry in `docs/ai-sdlc-factory.yaml` for `pragmatic-spec-build`, else `references/build-quality-rubric.md` (labels `approve` 1.0 / `insufficient_evidence` 0.5 / `block` 0.0, passing 0.8).
+
+**Behavior:**
+- Reuses a `pragmatic-spec-check` report only if it names the current revision; otherwise dispatches `pragmatic-spec-check`.
+- Grades through the internal `scorer` agent when the `Agent` tool is available; otherwise grades in-session and records the judge as `same session`.
+- Each criterion is holds / fails / cannot verify with a citation; an unverifiable claim never counts as holding.
+- Below passing, proposes fixes tagged `[code]`, `[pragmatic-spec-update]`, `[pragmatic-project-constitution-update]`, `[rubric]`, or `[plugin skill]` — never applies them.
+
+**Guard:** Appends only to `### Scores`; never edits code, tests, spec content, or other Build Log rows.
+
+---
+
 ### pragmatic-spec-check
 
 **Purpose:** Verify that the existing implementation matches the spec's acceptance criteria.

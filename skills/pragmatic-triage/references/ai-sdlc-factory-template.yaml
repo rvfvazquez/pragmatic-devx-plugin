@@ -70,3 +70,17 @@ gates:
   #   before: pragmatic-spec-build
   #   resolves: A human sets the spec Status to Approved in a reviewed pull request.
   #   source: docs/constitution.md#5-ai-behavior-guardrails
+
+# Scorers grade completed work (read by pragmatic-score). Optional: without
+# this section, pragmatic-score uses its built-in build-quality rubric.
+# A rubric file holds the criteria; labels need at least one score at or above
+# passingScore and one below it.
+# scorers:
+#   - name: build-quality
+#     stage: pragmatic-spec-build
+#     rubric: docs/ai-sdlc-scorers/build-quality.md
+#     labels:
+#       - { value: approve, score: 1.0 }
+#       - { value: insufficient_evidence, score: 0.5 }
+#       - { value: block, score: 0.0 }
+#     passingScore: 0.8

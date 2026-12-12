@@ -42,7 +42,7 @@ Every `*-create` skill scans the codebase, the constitution, and related specs *
 
 **External skill dependencies.** Other skill catalogs may inform the design. Pragmatic DevX skills carry their own instructions and references so teams can run them without installing another skill catalog.
 
-**Internal build and review specialists.** `pragmatic-spec-build` may delegate implementation and task review within its build. `pragmatic-pr-review` may delegate engineering and security assessment within its PR review. Keep these specialists internal and scoped to their calling workflow. Documentation skills (`*-create`, `*-validate`, `*-update`, `*-check`) do not invoke them. Apply the same evidence requirements as for skill changes.
+**Internal build and review specialists.** `pragmatic-spec-build` may delegate implementation and task review within its build. `pragmatic-pr-review` may delegate engineering and security assessment within its PR review. `pragmatic-score` may delegate grading to `scorer` within its grade. Keep these specialists internal and scoped to their calling workflow. Documentation skills (`*-create`, `*-validate`, `*-update`, `*-check`) do not invoke them. Apply the same evidence requirements as for skill changes.
 
 **Internal fact lookup for discovery interviews.** A discovery interview may dispatch `fact-finder` to resolve an externally verifiable fact, such as a compliance requirement or third-party API behavior. The subagent returns facts and sources. The interview retains ownership of recommendations and asks the user to resolve genuine decisions. Changes to fact lookup follow the same evidence requirements as other skill changes.
 

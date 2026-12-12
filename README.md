@@ -33,6 +33,7 @@ Pragmatic DevX is an AI-SDLC plugin for planning, specs and architecture, spec-d
 | [`pragmatic-spec-update`](#pragmatic-spec-update) | Apply targeted changes to an existing spec |
 | [`pragmatic-spec-build`](#pragmatic-spec-build) | Implement an approved spec, guided by arch rules and constitution |
 | [`pragmatic-spec-check`](#pragmatic-spec-check) | Verify the implementation matches the spec's acceptance criteria |
+| [`pragmatic-score`](#pragmatic-score) | Grade a finished build against a rubric from recorded evidence and log the grade in the Build Log |
 | [`pragmatic-pr-review`](#pr-review-and-debugging) | Review a GitHub PR against engineering, security, and repository merge criteria |
 | [`pragmatic-debug`](#pr-review-and-debugging) | Diagnose a failure or regression and explain how to verify a correction |
 | [`pragmatic-reverse-engineer`](#pragmatic-reverse-engineer) | Generate a spec/arch spec from existing undocumented code |
@@ -677,6 +678,18 @@ Claude reads every acceptance criterion, locates the corresponding code, and rep
 
 ---
 
+### `pragmatic-score`
+
+Grades a finished `pragmatic-spec-build` run with an LLM-as-a-judge rubric, using only what the repository records: the spec, its `## Build Log` (tasks, rulings, parked findings, deferred minors), the build commits, and a `pragmatic-spec-check` report for the current revision. The built-in rubric checks traceability, completion, verification, decisions on record, and scope, and returns `approve` (1.0), `insufficient_evidence` (0.5), or `block` (0.0) against a passing score of 0.8. A project can supply its own rubric through a `scorers` entry in `docs/ai-sdlc-factory.yaml`.
+
+The grade is appended to a `### Scores` table under the Build Log, so later grades show the trend. Below the passing score, each gap becomes a proposal tagged with where the fix belongs (code, spec, constitution, rubric, or a plugin skill). None is applied.
+
+**Triggers when you say things like:**
+- "Score the build of docs/specs/billing-export.md"
+- "Did this build meet our bar?"
+
+---
+
 ### `pragmatic-domain-language`
 
 Owns the project's domain language in `docs/glossary/`: `context-map.md` (contexts, who owns which concept, how contexts relate, translations) plus one glossary file per context (term, definition, words to avoid, identifier in code). It is also the single source of the procedures the other skills apply — locate the context (§1), challenge words during an interview (§2), write the glossary (§3), validate against it (§4), and name things in code (§5) — so `spec-create`, `arch-spec-create`, the update, validate, check, and build skills, the initiative skills, and the constitution skills all follow one set of rules.
@@ -787,6 +800,10 @@ pragmatic-devx-plugin/
 ├── skills/
 │   ├── pragmatic-pr-review/       # GitHub PR review and specialist guidance
 │   ├── pragmatic-debug/           # Failure reproduction and diagnosis
+│   ├── pragmatic-score/
+│   │   ├── SKILL.md               # Grades a finished build from recorded evidence
+│   │   └── references/
+│   │       └── build-quality-rubric.md  # Default rubric, labels, passing score
 │   ├── pragmatic-factory-create/
 │   │   └── SKILL.md               # Writes docs/ai-sdlc-factory.yaml (routes and gates)
 │   ├── pragmatic-triage/
@@ -849,7 +866,8 @@ pragmatic-devx-plugin/
 ├── agents/
 │   ├── tdd-implementer.md         # Dispatched by pragmatic-spec-build (Interleaved strategy)
 │   ├── task-reviewer.md           # Dispatched by pragmatic-spec-build after each task, on fix rounds, and once for the whole build (read-only review)
-│   └── fact-finder.md             # Dispatched by *-create skills for external fact lookups
+│   ├── fact-finder.md             # Dispatched by *-create skills for external fact lookups
+│   └── scorer.md                  # Dispatched by pragmatic-score to grade a build (read-only)
 ├── assets/
 │   ├── logo.svg                   # 100×100 plugin logo
 │   └── icon-small.svg             # 32×32 compact icon

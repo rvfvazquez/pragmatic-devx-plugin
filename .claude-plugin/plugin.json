@@ -16,5 +16,5 @@
     "pragmatic"
   ],
   "skills": "./skills/",
-  "agents": ["./agents/tdd-implementer.md", "./agents/task-reviewer.md", "./agents/fact-finder.md"]
+  "agents": ["./agents/tdd-implementer.md", "./agents/task-reviewer.md", "./agents/fact-finder.md", "./agents/scorer.md"]
 }

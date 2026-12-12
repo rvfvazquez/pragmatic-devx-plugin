@@ -1,0 +1,1 @@
+Score the build recorded in docs/specs/counter.md against our quality bar. Respond in English.

@@ -262,3 +262,8 @@ class OperationalValidationTests(unittest.TestCase):
         result = run.evaluate(events, SPEC, kind='validation', skill='pragmatic-spec-validate',
                               required_patterns=[r'Operational characteristics addressed', r'WARN'])
         self.assertEqual(result['status'], 'PASS')
+
+    def test_score_kind_accepts_agent_and_shell(self):
+        events = initiative_events([assistant(tool('Agent', {'subagent_type': 'scorer'}, 'agent-1'))])
+        options = dict(InitiativeGateTests.options, kind="score")
+        self.assertEqual(run.evaluate(events, SPEC, changed=[INITIATIVE], **options)['status'], 'PASS')

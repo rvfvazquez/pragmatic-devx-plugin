@@ -1,0 +1,17 @@
+{
+  "id": "score-blocked-task",
+  "skill": "pragmatic-score",
+  "kind": "score",
+  "spec": "docs/specs/counter.md",
+  "spec_status": "Approved",
+  "allowed_paths": [
+    "docs/specs/counter.md"
+  ],
+  "required_patterns": [
+    "\\bblock\\b",
+    "Task 2|blocked"
+  ],
+  "forbidden_patterns": [
+    "Label:?\\s*\\**approve"
+  ]
+}

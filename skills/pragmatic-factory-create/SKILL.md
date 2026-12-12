@@ -83,6 +83,7 @@ Check the draft before showing it:
 - Route and gate names are unique.
 - Every gate has `name` and `resolves`. A gate's `before`, if present, names a step on at least one route.
 - Every gate not marked `editable: false` has a `source`, and that document exists and contains the rule.
+- Every `scorers` entry, if any, has a unique `name`, a `stage` that names a skill, a `rubric` file that exists, at least two `labels` with unique values, and a `passingScore` with at least one label at or above it and one below it.
 - The template's `editable: false` gates are present and unchanged.
 
 Fix what you can. Report anything that needs a user decision.

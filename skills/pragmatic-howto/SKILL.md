@@ -40,6 +40,7 @@ pragmatic-spec-create  →  pragmatic-spec-validate  →  pragmatic-spec-update
 | `pragmatic-spec-update` | Spec needs changes, corrections, or new decisions |
 | `pragmatic-spec-build` | Spec is validated/approved — implement it |
 | `pragmatic-spec-check` | Implementation exists — verify it matches the spec |
+| `pragmatic-score` | A build is done — grade it against a rubric from the recorded evidence and log the grade |
 
 ## Architecture Spec Lifecycle
 
@@ -156,6 +157,7 @@ Before creating or updating any spec or arch spec, check whether `docs/constitut
 | "update the spec" / "add a requirement" | `pragmatic-spec-update` |
 | "implement from spec" / "build from spec" | `pragmatic-spec-build` |
 | "does the code match the spec?" | `pragmatic-spec-check` |
+| "score this build" / "did this build meet our bar?" | `pragmatic-score` |
 | "document the architecture" / "create arch spec" | `pragmatic-arch-spec-create` |
 | "is the arch spec complete?" | `pragmatic-arch-spec-validate` |
 | "update the arch spec" / "add an ADR" | `pragmatic-arch-spec-update` |

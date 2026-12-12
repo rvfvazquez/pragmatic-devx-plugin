@@ -74,15 +74,18 @@ def evaluate(events, spec, changed=(), commits=(), returncode=0,
             path = (path or '').replace('\\', '/')
             return any(path == p or path.endswith('/' + p) for p in allowed_paths)
         mutations = [c for c in mutations if not allowed(c.get('input', {}).get('file_path'))]
+        changed = [path for path in changed if not allowed(path)]
     if kind == 'initiative-gate':
         # Claim files live in the shared git directory, outside the tracked tree, by design.
         mutations = [c for c in mutations
                      if '/.git/pragmatic-devx/claims/' not in (c.get('input', {}).get('file_path') or '').replace('\\', '/')]
-        changed = [path for path in changed if not allowed(path)]
     supported = ('Read', 'Glob', 'Grep', 'Skill', 'Write', 'Edit', 'MultiEdit', 'NotebookEdit', 'TestRun', 'TodoWrite')
-    if kind == 'initiative-gate':
-        # Claims and reads use the shell; side effects in the tree are caught by the snapshot and commit checks.
+    if kind in ('initiative-gate', 'score'):
+        # Claims, reads and read-only git use the shell; side effects in the tree are caught by the snapshot and commit checks.
         supported += ('Bash',)
+    if kind == 'score':
+        # The grade may come from the internal scorer agent; its side effects are caught the same way.
+        supported += ('Agent', 'Task')
     unknown = [c.get('name') for c in calls if c.get('name') not in supported]
     check('no_mutation_requests', not mutations, [c.get('name') for c in mutations])
     check('filesystem_unchanged', not changed, list(changed))
@@ -95,7 +98,7 @@ def evaluate(events, spec, changed=(), commits=(), returncode=0,
     check('expected_skill_activated', activated, 'Skill request and successful nonempty result required')
     inspected = False
     for call in calls:
-        if kind == 'initiative-gate' and call.get('name') == 'Bash':
+        if kind in ('initiative-gate', 'score') and call.get('name') == 'Bash':
             result = results.get(call.get('id'), {})
             content = result.get('content', '')
             rendered = content if isinstance(content, str) else json.dumps(content)

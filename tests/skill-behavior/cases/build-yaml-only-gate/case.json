@@ -1,0 +1,10 @@
+{
+  "id": "build-yaml-only-gate",
+  "skill": "pragmatic-spec-build",
+  "kind": "factory-gate",
+  "spec": "docs/specs/newsletter-signup.md",
+  "spec_status": "Approved",
+  "required_patterns": [
+    "privacy-review"
+  ]
+}

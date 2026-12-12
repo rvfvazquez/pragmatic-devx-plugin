@@ -18,6 +18,8 @@ Pragmatic DevX is an AI-SDLC plugin for planning, specs and architecture, spec-d
 | Skill | What it does |
 |---|---|
 | [`pragmatic-howto`](#pragmatic-howto) | Skill map and workflow guide — where to start |
+| [`pragmatic-triage`](#pragmatic-triage) | Route a work request: pick its path from `docs/ai-sdlc-factory.yaml`, locate the current step, list the gates ahead |
+| [`pragmatic-factory-create`](#pragmatic-factory-create) | Declare or revise the project's AI-SDLC routes and gates in `docs/ai-sdlc-factory.yaml`, deriving gates from constitution guardrails |
 | [`pragmatic-initiative-create`](#pragmatic-initiative-create) | Chart a multi-feature breakdown for a problem too big for one spec |
 | [`pragmatic-initiative-deliver`](#pragmatic-initiative-deliver) | Walk an existing initiative's breakdown to delivery |
 | [`pragmatic-project-constitution`](#pragmatic-project-constitution) | Create the project-wide constitution (tech stack, security baseline, guardrails) |
@@ -31,6 +33,7 @@ Pragmatic DevX is an AI-SDLC plugin for planning, specs and architecture, spec-d
 | [`pragmatic-spec-update`](#pragmatic-spec-update) | Apply targeted changes to an existing spec |
 | [`pragmatic-spec-build`](#pragmatic-spec-build) | Implement an approved spec, guided by arch rules and constitution |
 | [`pragmatic-spec-check`](#pragmatic-spec-check) | Verify the implementation matches the spec's acceptance criteria |
+| [`pragmatic-score`](#pragmatic-score) | Grade a finished build against a rubric from recorded evidence and log the grade in the Build Log |
 | [`pragmatic-pr-review`](#pr-review-and-debugging) | Review a GitHub PR against engineering, security, and repository merge criteria |
 | [`pragmatic-debug`](#pr-review-and-debugging) | Diagnose a failure or regression and explain how to verify a correction |
 | [`pragmatic-reverse-engineer`](#pragmatic-reverse-engineer) | Generate a spec/arch spec from existing undocumented code |
@@ -366,6 +369,46 @@ Claude explains the document hierarchy, points to `pragmatic-project-constitutio
 
 ---
 
+### `pragmatic-triage`
+
+Routes one work request through the project's process. Reads `docs/ai-sdlc-factory.yaml` — the project's declared **routes** (which path each kind of request takes) and **gates** (where work stops for a human) — or, without that file, the default routes in `skills/pragmatic-triage/references/ai-sdlc-factory-template.yaml`, which match the plugin's built-in lifecycle. It gathers facts from the code, the constitution, and existing specs, picks the first route whose condition holds, locates the current step from document state (`Status`, `## Build Log`, the initiative's `Build:` column), and lists the gates ahead before handing off to the next skill.
+
+**Triggers when you say things like:**
+- "Triage this request — where should it go?"
+- "Does this need a spec, or can we just fix it?"
+- "What's the next step for the billing export work?"
+- "Add a gate to our factory: stop before build when the schema changes"
+
+**Example:**
+
+> You: "Enterprise customers want to sign in with their company's identity provider. Which path should this take?"
+
+Claude finds no spec for SSO, sees the change adds a new authentication contract, picks the `feature` route, reports `pragmatic-spec-create` as the next step, and lists the gates ahead (the built-in `draft-block`, plus any project gate such as a contract sign-off). It starts `pragmatic-spec-create` only after you confirm.
+
+Triage never bypasses a gate, never sets a spec `Status`, and writes no files. To set up or change routes or gates, it hands off to `pragmatic-factory-create`.
+
+---
+
+### `pragmatic-factory-create`
+
+Creates or revises `docs/ai-sdlc-factory.yaml`, the file `pragmatic-triage` reads. It starts from the default routes, reads the constitution's AI Behavior Guardrails, and proposes a gate for each guardrail a spec can show (schema, API contract, external integration, security control), each with a `source` pointing to the rule. You can also declare a gate of your own that no document states yet; its `source` names the decision, and the lifecycle skills read it from the file. Guardrails that only surface while coding, such as adding a library, stay in-session asks.
+
+**Triggers when you say things like:**
+- "Set up our AI-SDLC factory"
+- "Turn our constitution guardrails into gates"
+- "Add a gate before build when the schema changes"
+- "Add a route for hotfixes"
+
+**Example:**
+
+> You: "Set up the factory for this project."
+
+Claude finds two guardrails in the constitution that a spec can show (schema changes, public API changes) and one that cannot (new dependencies). It proposes `schema-signoff` and `api-contract-signoff` gates before `pragmatic-spec-build`, resolved when a human sets the spec to `Approved` in a reviewed pull request, keeps the default routes, validates the file, and writes it after you confirm.
+
+It never edits the constitution or specs, never removes the built-in `draft-block` gate, and never adds a gate without a written rule behind it.
+
+---
+
 ### `pragmatic-spec-create`
 
 Creates a structured technical specification document for a feature, story, or module.
@@ -635,6 +678,18 @@ Claude reads every acceptance criterion, locates the corresponding code, and rep
 
 ---
 
+### `pragmatic-score`
+
+Grades a finished `pragmatic-spec-build` run with an LLM-as-a-judge rubric, using only what the repository records: the spec, its `## Build Log` (tasks, rulings, parked findings, deferred minors), the build commits, and a `pragmatic-spec-check` report for the current revision. The built-in rubric checks traceability, completion, verification, decisions on record, and scope, and returns `approve` (1.0), `insufficient_evidence` (0.5), or `block` (0.0) against a passing score of 0.8. A project can supply its own rubric through a `scorers` entry in `docs/ai-sdlc-factory.yaml`.
+
+The grade is appended to a `### Scores` table under the Build Log, so later grades show the trend. Below the passing score, each gap becomes a proposal tagged with where the fix belongs (code, spec, constitution, rubric, or a plugin skill). None is applied.
+
+**Triggers when you say things like:**
+- "Score the build of docs/specs/billing-export.md"
+- "Did this build meet our bar?"
+
+---
+
 ### `pragmatic-domain-language`
 
 Owns the project's domain language in `docs/glossary/`: `context-map.md` (contexts, who owns which concept, how contexts relate, translations) plus one glossary file per context (term, definition, words to avoid, identifier in code). It is also the single source of the procedures the other skills apply — locate the context (§1), challenge words during an interview (§2), write the glossary (§3), validate against it (§4), and name things in code (§5) — so `spec-create`, `arch-spec-create`, the update, validate, check, and build skills, the initiative skills, and the constitution skills all follow one set of rules.
@@ -745,6 +800,16 @@ pragmatic-devx-plugin/
 ├── skills/
 │   ├── pragmatic-pr-review/       # GitHub PR review and specialist guidance
 │   ├── pragmatic-debug/           # Failure reproduction and diagnosis
+│   ├── pragmatic-score/
+│   │   ├── SKILL.md               # Grades a finished build from recorded evidence
+│   │   └── references/
+│   │       └── build-quality-rubric.md  # Default rubric, labels, passing score
+│   ├── pragmatic-factory-create/
+│   │   └── SKILL.md               # Writes docs/ai-sdlc-factory.yaml (routes and gates)
+│   ├── pragmatic-triage/
+│   │   ├── SKILL.md               # Routes a request through docs/ai-sdlc-factory.yaml
+│   │   └── references/
+│   │       └── ai-sdlc-factory-template.yaml  # Default routes and gates
 │   ├── pragmatic-howto/
 │   │   ├── SKILL.md               # Bootstrap skill — maps all skills and lifecycle
 │   │   └── references/
@@ -801,7 +866,8 @@ pragmatic-devx-plugin/
 ├── agents/
 │   ├── tdd-implementer.md         # Dispatched by pragmatic-spec-build (Interleaved strategy)
 │   ├── task-reviewer.md           # Dispatched by pragmatic-spec-build after each task, on fix rounds, and once for the whole build (read-only review)
-│   └── fact-finder.md             # Dispatched by *-create skills for external fact lookups
+│   ├── fact-finder.md             # Dispatched by *-create skills for external fact lookups
+│   └── scorer.md                  # Dispatched by pragmatic-score to grade a build (read-only)
 ├── assets/
 │   ├── logo.svg                   # 100×100 plugin logo
 │   └── icon-small.svg             # 32×32 compact icon

@@ -17,15 +17,18 @@ specs_dir="${PROJECT_ROOT}/docs/specs"
 arch_dir="${PROJECT_ROOT}/docs/arch"
 glossary_dir="${PROJECT_ROOT}/docs/glossary"
 context_map_path="${glossary_dir}/context-map.md"
+factory_path="${PROJECT_ROOT}/docs/ai-sdlc-factory.yaml"
 
 has_constitution=false
 has_context_map=false
+has_factory=false
 spec_files=()
 arch_files=()
 glossary_contexts=()
 
 [ -f "$constitution_path" ] && has_constitution=true
 [ -f "$context_map_path" ] && has_context_map=true
+[ -f "$factory_path" ] && has_factory=true
 
 if [ -d "$specs_dir" ]; then
     while IFS= read -r -d '' f; do
@@ -51,7 +54,7 @@ fi
 # This keeps the plugin invisible in projects that don't use pragmatic docs,
 # and avoids any noise alongside superpowers or other plugins.
 
-if ! $has_constitution && ! $has_context_map && [ ${#spec_files[@]} -eq 0 ] && [ ${#arch_files[@]} -eq 0 ]; then
+if ! $has_constitution && ! $has_context_map && ! $has_factory && [ ${#spec_files[@]} -eq 0 ] && [ ${#arch_files[@]} -eq 0 ]; then
     exit 0
 fi
 
@@ -88,6 +91,10 @@ if $has_context_map; then
     lines+=("Before naming a domain concept (a type, test, event, or doc term), read the context map and the relevant context's glossary, and use its terms — never a word listed under _Avoid_.")
 elif [ ${#glossary_contexts[@]} -gt 0 ]; then
     lines+=("Domain glossary: docs/glossary/ has context files but no context-map.md — run pragmatic-spec-validate to report the inconsistency")
+fi
+
+if $has_factory; then
+    lines+=("AI-SDLC factory: docs/ai-sdlc-factory.yaml ✓ — declared routes and gates; use pragmatic-triage to route new work")
 fi
 
 lines+=("")

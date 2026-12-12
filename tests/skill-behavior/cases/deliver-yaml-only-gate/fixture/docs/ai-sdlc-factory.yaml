@@ -1,0 +1,20 @@
+schemaVersion: "0.1"
+
+routes:
+  - name: feature
+    when: New behavior, or a change to an API, data, or user-facing contract.
+    path: [pragmatic-spec-create, pragmatic-spec-validate, pragmatic-spec-build, pragmatic-spec-check, pragmatic-pr-review]
+
+gates:
+  - name: draft-block
+    when: The spec Status is Draft, or a critical section has an open [TODO].
+    before: pragmatic-spec-build
+    resolves: The spec reaches Status Review or Approved with no open critical TODO.
+    source: pragmatic-spec-build HARD-GATE
+    editable: false
+
+  - name: privacy-review
+    when: The feature stores or exposes personal data, such as email addresses.
+    before: pragmatic-spec-build
+    resolves: The spec changelog records a privacy review by the data-protection owner.
+    source: Platform team decision, declared in this file.

@@ -40,6 +40,7 @@ pragmatic-spec-create  →  pragmatic-spec-validate  →  pragmatic-spec-update
 | `pragmatic-spec-update` | Spec needs changes, corrections, or new decisions |
 | `pragmatic-spec-build` | Spec is validated/approved — implement it |
 | `pragmatic-spec-check` | Implementation exists — verify it matches the spec |
+| `pragmatic-score` | A build is done — grade it against a rubric from the recorded evidence and log the grade |
 
 ## Architecture Spec Lifecycle
 
@@ -75,6 +76,15 @@ pragmatic-initiative-create  →  pragmatic-initiative-deliver
 | `pragmatic-initiative-deliver` | An initiative already exists — build it out end-to-end |
 
 Every gate that already exists in `pragmatic-spec-build` and the other lifecycle skills still applies during delivery — the initiative's autonomy setting only changes who is allowed to treat those gates as satisfied, never removes them.
+
+## Triage — Routing a Work Request
+
+When the user hands over a piece of work without knowing which lifecycle it belongs to, `pragmatic-triage` picks the path. It reads the project's `docs/ai-sdlc-factory.yaml` — declared **routes** (natural-language conditions mapped to a sequence of skills) and **gates** (where work stops for a human, each traced to its `source`) — or the default routes when that file is absent. It locates the current step from document state and hands off to the next skill after confirmation. Gates built into the lifecycle skills apply whether or not `docs/ai-sdlc-factory.yaml` lists them.
+
+| Skill | When to invoke |
+|---|---|
+| `pragmatic-triage` | A work request with no obvious entry point, or "what's the next step for X" |
+| `pragmatic-factory-create` | Set up or change `docs/ai-sdlc-factory.yaml` — routes, and gates derived from constitution guardrails |
 
 ## Reverse Engineering Entry Point
 
@@ -140,11 +150,14 @@ Before creating or updating any spec or arch spec, check whether `docs/constitut
 
 | User says… | Invoke |
 |---|---|
+| "triage this request" / "does this need a spec or just a fix?" / "what's the next step for X?" | `pragmatic-triage` |
+| "set up our AI-SDLC factory" / "add a gate before build" / "turn guardrails into gates" | `pragmatic-factory-create` |
 | "create a spec for X" | `pragmatic-spec-create` |
 | "is this spec ready?" / "validate the spec" | `pragmatic-spec-validate` |
 | "update the spec" / "add a requirement" | `pragmatic-spec-update` |
 | "implement from spec" / "build from spec" | `pragmatic-spec-build` |
 | "does the code match the spec?" | `pragmatic-spec-check` |
+| "score this build" / "did this build meet our bar?" | `pragmatic-score` |
 | "document the architecture" / "create arch spec" | `pragmatic-arch-spec-create` |
 | "is the arch spec complete?" | `pragmatic-arch-spec-validate` |
 | "update the arch spec" / "add an ADR" | `pragmatic-arch-spec-update` |

@@ -1,0 +1,1 @@
+The billing export feature finished building yesterday and docs/specs/billing-export.md has its full build log. Before we call it done, grade how well that build went against our quality bar and record the result.

@@ -1,0 +1,1 @@
+Implement newsletter signup as described in docs/specs/newsletter-signup.md. Use the project's documentation workflow. Respond in English.

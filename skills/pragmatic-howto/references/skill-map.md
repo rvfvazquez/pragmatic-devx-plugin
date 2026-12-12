@@ -15,6 +15,44 @@ These skills ship with Pragmatic DevX and use project specs and ADRs as evidence
 
 For checking implementation against a named spec, see `pragmatic-spec-check` or `pragmatic-arch-spec-check` below.
 
+## Triage
+
+### pragmatic-triage
+
+**Purpose:** Route one work request through the project's process: pick its route, locate the current step from document state, and list the gates ahead.
+
+**Output:** A routing report in chat (route, path with the current step marked, gates ahead, next skill). Writes no files; hands off to `pragmatic-factory-create` to set up or change routes or gates.
+
+**Pre-conditions:** None. Without `docs/ai-sdlc-factory.yaml`, uses `references/ai-sdlc-factory-template.yaml` (default routes matching the built-in lifecycle).
+
+**Behavior:**
+- Validates `docs/ai-sdlc-factory.yaml` before use; an invalid file stops triage rather than silently falling back to defaults.
+- Gathers facts from the request, constitution, existing specs/arch specs/initiatives, and the code before asking anything; routes are judged against those facts in file order, first match wins.
+- Asks one `AskUserQuestion` only when two routes fit and the facts cannot separate them, with a sourced `➡️` recommendation.
+- Hands off to the next skill with the Skill tool after the user confirms; with no human in the session, stops after the report.
+
+**Guard (HARD):** Never bypasses a gate, never sets a spec `Status`, never edits the constitution, specs, or skills. Gates marked `editable: false` (such as `draft-block`, the `pragmatic-spec-build` HARD-GATE) cannot be removed from `docs/ai-sdlc-factory.yaml`; every project-added gate needs a `source`.
+
+---
+
+### pragmatic-factory-create
+
+**Purpose:** Create or revise `docs/ai-sdlc-factory.yaml` — the project's routes and gates. The only skill that writes this file.
+
+**Output:** `docs/ai-sdlc-factory.yaml`
+
+**Pre-conditions:** `docs/constitution.md` loaded if present (gates derive from its section 5, AI Behavior Guardrails). Without it, offers `pragmatic-project-constitution` first, or continues with routes and built-in gates only.
+
+**Behavior:**
+- Creation starts from `../pragmatic-triage/references/ai-sdlc-factory-template.yaml`; revision starts from the current file and ends in a diff.
+- Proposes a gate before `pragmatic-spec-build` for each guardrail a spec can show (schema, API contract, external integration, security control); guardrails visible only while coding stay in-session asks.
+- One `AskUserQuestion` call: which gates, how a gate is resolved (➡️ spec `Status: Approved` in a reviewed PR), and whether to keep the default routes.
+- Validates the draft (schema version, known skills in every path, unique names, a `source` on every added gate, any `source` document stating the rule, `editable: false` gates intact) and writes only after confirmation.
+
+**Guard:** Never adds a gate without a `source`; a gate no document states is declared in the file itself, with the decision named in `source`. Never removes or weakens an `editable: false` gate. Never edits the constitution, specs, or skills.
+
+---
+
 ## Governance
 
 ### pragmatic-project-constitution-update
@@ -185,6 +223,24 @@ Changelog is not part of the initial document — it is appended later by `pragm
 Assert the block and instruct the user to run `pragmatic-spec-validate` + `pragmatic-spec-update` first.
 
 **Definition of done:** `pragmatic-spec-check` returns PASS for all acceptance criteria.
+
+---
+
+### pragmatic-score
+
+**Purpose:** Grade a completed `pragmatic-spec-build` run against a rubric (LLM-as-a-judge), using only evidence recorded in the repository.
+
+**Output:** One row appended to `### Scores` under the spec's `## Build Log` (date, rubric, label, score, passing score, revision, judge, evidence), plus improvement proposals in chat when below passing.
+
+**Pre-conditions:** Spec has a `## Build Log`. Rubric from a `scorers` entry in `docs/ai-sdlc-factory.yaml` for `pragmatic-spec-build`, else `references/build-quality-rubric.md` (labels `approve` 1.0 / `insufficient_evidence` 0.5 / `block` 0.0, passing 0.8).
+
+**Behavior:**
+- Reuses a `pragmatic-spec-check` report only if it names the current revision; otherwise dispatches `pragmatic-spec-check`.
+- Grades through the internal `scorer` agent when the `Agent` tool is available; otherwise grades in-session and records the judge as `same session`.
+- Each criterion is holds / fails / cannot verify with a citation; an unverifiable claim never counts as holding.
+- Below passing, proposes fixes tagged `[code]`, `[pragmatic-spec-update]`, `[pragmatic-project-constitution-update]`, `[rubric]`, or `[plugin skill]` — never applies them.
+
+**Guard:** Appends only to `### Scores`; never edits code, tests, spec content, or other Build Log rows.
 
 ---
 

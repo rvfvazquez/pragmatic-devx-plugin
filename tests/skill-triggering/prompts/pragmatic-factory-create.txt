@@ -1,0 +1,1 @@
+Our constitution already lists the things the AI must never decide alone, like schema changes and public API changes. Set up our project's delivery routes and turn those rules into checkpoints where work stops until someone signs off.

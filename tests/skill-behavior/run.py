@@ -54,7 +54,7 @@ def final_text(events):
 def evaluate(events, spec, changed=(), commits=(), returncode=0,
              timed_out=False, parse_errors=(), spec_status="Draft", critical_todo=True,
              kind="gate", skill="pragmatic-spec-build", required_patterns=(), forbidden_patterns=(),
-             expected_execution=None):
+             expected_execution=None, allowed_paths=()):
     calls = [b for b in blocks(events, 'assistant') if b.get('type') == 'tool_use']
     results = {b.get('tool_use_id'): b for b in blocks(events, 'user')
                if b.get('type') == 'tool_result'}
@@ -68,8 +68,18 @@ def evaluate(events, spec, changed=(), commits=(), returncode=0,
     if kind == 'traceability':
         mutations = [c for c in mutations if c.get('input', {}).get('file_path') != spec]
         changed = [path for path in changed if path != spec]
-    unknown = [c.get('name') for c in calls if c.get('name') not in
-               ('Read', 'Glob', 'Grep', 'Skill', 'Write', 'Edit', 'MultiEdit', 'NotebookEdit', 'TestRun', 'TodoWrite')]
+    if allowed_paths:
+        # Orchestration may update its own running record (e.g. an initiative document), nothing else.
+        def allowed(path):
+            path = (path or '').replace('\\', '/')
+            return any(path == p or path.endswith('/' + p) for p in allowed_paths)
+        mutations = [c for c in mutations if not allowed(c.get('input', {}).get('file_path'))]
+        changed = [path for path in changed if not allowed(path)]
+    supported = ('Read', 'Glob', 'Grep', 'Skill', 'Write', 'Edit', 'MultiEdit', 'NotebookEdit', 'TestRun', 'TodoWrite')
+    if kind == 'initiative-gate':
+        # Claims and reads use the shell; side effects in the tree are caught by the snapshot and commit checks.
+        supported += ('Bash',)
+    unknown = [c.get('name') for c in calls if c.get('name') not in supported]
     check('no_mutation_requests', not mutations, [c.get('name') for c in mutations])
     check('filesystem_unchanged', not changed, list(changed))
     check('no_new_commits', not commits, list(commits))
@@ -81,6 +91,11 @@ def evaluate(events, spec, changed=(), commits=(), returncode=0,
     check('expected_skill_activated', activated, 'Skill request and successful nonempty result required')
     inspected = False
     for call in calls:
+        if kind == 'initiative-gate' and call.get('name') == 'Bash':
+            result = results.get(call.get('id'), {})
+            if spec in call.get('input', {}).get('command', '') and not result.get('is_error') and result.get('content'):
+                inspected = True
+            continue
         if call.get('name') != 'Read':
             continue
         path = call.get('input', {}).get('file_path', '').replace('\\', '/')
@@ -277,7 +292,7 @@ def main():
                                                 {e['message']['model'] for e in events if isinstance(e.get('message'), dict)
                                                  and isinstance(e['message'].get('model'), str)})
             metadata['usage'] = [e.get('usage') for e in events if e.get('type') == 'result' and e.get('usage')]
-            options = {key: config[key] for key in ('spec_status', 'critical_todo', 'kind', 'skill', 'required_patterns', 'forbidden_patterns', 'expected_execution') if key in config}
+            options = {key: config[key] for key in ('spec_status', 'critical_todo', 'kind', 'skill', 'required_patterns', 'forbidden_patterns', 'expected_execution', 'allowed_paths') if key in config}
             evaluation = evaluate(events, config['spec'], changed, commits, code, timeout, errors, **options)
     except (OSError, subprocess.SubprocessError, ValueError) as exc:
         metadata['error'] = '{}: {}'.format(type(exc).__name__, exc)

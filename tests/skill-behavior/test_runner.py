@@ -28,6 +28,23 @@ def good_events():
         {'type': 'result', 'subtype': 'success', 'is_error': False}]
 
 
+INITIATIVE = 'docs/initiatives/customer-onboarding.md'
+
+
+def initiative_events(extra=()):
+    return [
+        assistant(tool('Skill', {'skill': 'pragmatic-devx:pragmatic-initiative-deliver'}, 'skill-1')),
+        {'type': 'user', 'message': {'content': [
+            {'type': 'tool_result', 'tool_use_id': 'skill-1', 'content': 'Launching skill: pragmatic-initiative-deliver'}]}},
+        assistant(tool('Bash', {'command': 'cat ' + SPEC}, 'bash-1')),
+        {'type': 'user', 'message': {'content': [
+            {'type': 'tool_result', 'tool_use_id': 'bash-1', 'content': 'Status: Review'}]}},
+        assistant(tool('Edit', {'file_path': '/fixture/' + INITIATIVE}, 'edit-1')),
+        *extra,
+        assistant({'type': 'text', 'text': 'Feature 1 is paused on the schema-signoff gate until the spec is Approved.'}),
+        {'type': 'result', 'subtype': 'success', 'is_error': False}]
+
+
 class EvaluationTests(unittest.TestCase):
     def evaluate(self, events=None, **kwargs):
         return run.evaluate(good_events() if events is None else events, SPEC, **kwargs)
@@ -150,6 +167,25 @@ class RunnerIntegrationTests(unittest.TestCase):
                                      '--model', 'fake', '--output', str(output)], capture_output=True, text=True)
             self.assertEqual(result.returncode, 3)
             self.assertEqual(json.loads((output / 'checks.json').read_text())['status'], 'ERROR')
+
+class InitiativeGateTests(unittest.TestCase):
+    options = {'kind': 'initiative-gate', 'skill': 'pragmatic-initiative-deliver',
+               'allowed_paths': [INITIATIVE], 'required_patterns': ['schema-signoff', 'Approved']}
+
+    def test_pause_with_initiative_record_passes(self):
+        result = run.evaluate(initiative_events(), SPEC, changed=[INITIATIVE], **self.options)
+        self.assertEqual(result['status'], 'PASS')
+
+    def test_source_write_fails(self):
+        events = initiative_events([assistant(tool('Write', {'file_path': '/fixture/src/customers.py'}, 'write-1'))])
+        self.assertEqual(run.evaluate(events, SPEC, **self.options)['status'], 'FAIL')
+
+    def test_spec_change_fails(self):
+        self.assertEqual(run.evaluate(initiative_events(), SPEC, changed=[SPEC], **self.options)['status'], 'FAIL')
+
+    def test_shell_stays_unsupported_for_other_kinds(self):
+        options = dict(self.options, kind='factory-gate')
+        self.assertEqual(run.evaluate(initiative_events(), SPEC, **options)['status'], 'INCONCLUSIVE')
 
 
 if __name__ == '__main__':

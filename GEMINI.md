@@ -1,4 +1,5 @@
 @./skills/pragmatic-howto/SKILL.md
+@./skills/pragmatic-triage/SKILL.md
 @./skills/pragmatic-project-constitution/SKILL.md
 @./skills/pragmatic-project-constitution-update/SKILL.md
 @./skills/pragmatic-spec-create/SKILL.md

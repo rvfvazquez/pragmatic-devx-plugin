@@ -1,0 +1,1 @@
+We just got a ticket: enterprise customers want to sign in with their company's identity provider instead of passwords. Before anyone writes code, figure out which path this work should take through our process and what the first step is.

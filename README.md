@@ -18,6 +18,7 @@ Pragmatic DevX is an AI-SDLC plugin for planning, specs and architecture, spec-d
 | Skill | What it does |
 |---|---|
 | [`pragmatic-howto`](#pragmatic-howto) | Skill map and workflow guide — where to start |
+| [`pragmatic-triage`](#pragmatic-triage) | Route a work request: pick its path from `docs/factory.yaml`, locate the current step, list the gates ahead |
 | [`pragmatic-initiative-create`](#pragmatic-initiative-create) | Chart a multi-feature breakdown for a problem too big for one spec |
 | [`pragmatic-initiative-deliver`](#pragmatic-initiative-deliver) | Walk an existing initiative's breakdown to delivery |
 | [`pragmatic-project-constitution`](#pragmatic-project-constitution) | Create the project-wide constitution (tech stack, security baseline, guardrails) |
@@ -363,6 +364,26 @@ The skill map and workflow guide — no output document of its own, just orienta
 > You: "I'm new to this plugin — what's the workflow for documenting a new module?"
 
 Claude explains the document hierarchy, points to `pragmatic-project-constitution` if none exists yet, then walks through the arch-spec and feature-spec tracks — without writing anything itself.
+
+---
+
+### `pragmatic-triage`
+
+Routes one work request through the project's process. Reads `docs/factory.yaml` — the project's declared **routes** (which path each kind of request takes) and **gates** (where work stops for a human) — or, without that file, the default routes in `skills/pragmatic-triage/references/factory-template.yaml`, which match the plugin's built-in lifecycle. It gathers facts from the code, the constitution, and existing specs, picks the first route whose condition holds, locates the current step from document state (`Status`, `## Build Log`, the initiative's `Build:` column), and lists the gates ahead before handing off to the next skill.
+
+**Triggers when you say things like:**
+- "Triage this request — where should it go?"
+- "Does this need a spec, or can we just fix it?"
+- "What's the next step for the billing export work?"
+- "Add a gate to our factory: stop before build when the schema changes"
+
+**Example:**
+
+> You: "Enterprise customers want to sign in with their company's identity provider. Which path should this take?"
+
+Claude finds no spec for SSO, sees the change adds a new authentication contract, picks the `feature` route, reports `pragmatic-spec-create` as the next step, and lists the gates ahead (the built-in `draft-block`, plus any project gate such as a contract sign-off). It starts `pragmatic-spec-create` only after you confirm.
+
+Triage never bypasses a gate, never sets a spec `Status`, and writes only `docs/factory.yaml`, only when you ask it to set up or change routes or gates.
 
 ---
 
@@ -745,6 +766,10 @@ pragmatic-devx-plugin/
 ├── skills/
 │   ├── pragmatic-pr-review/       # GitHub PR review and specialist guidance
 │   ├── pragmatic-debug/           # Failure reproduction and diagnosis
+│   ├── pragmatic-triage/
+│   │   ├── SKILL.md               # Routes a request through docs/factory.yaml
+│   │   └── references/
+│   │       └── factory-template.yaml  # Default routes and gates
 │   ├── pragmatic-howto/
 │   │   ├── SKILL.md               # Bootstrap skill — maps all skills and lifecycle
 │   │   └── references/

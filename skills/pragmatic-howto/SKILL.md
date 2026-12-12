@@ -76,6 +76,14 @@ pragmatic-initiative-create  →  pragmatic-initiative-deliver
 
 Every gate that already exists in `pragmatic-spec-build` and the other lifecycle skills still applies during delivery — the initiative's autonomy setting only changes who is allowed to treat those gates as satisfied, never removes them.
 
+## Triage — Routing a Work Request
+
+When the user hands over a piece of work without knowing which lifecycle it belongs to, `pragmatic-triage` picks the path. It reads the project's `docs/factory.yaml` — declared **routes** (natural-language conditions mapped to a sequence of skills) and **gates** (where work stops for a human, each traced to its `source`) — or the default routes when that file is absent. It locates the current step from document state and hands off to the next skill after confirmation. Gates built into the lifecycle skills apply whether or not `docs/factory.yaml` lists them.
+
+| Skill | When to invoke |
+|---|---|
+| `pragmatic-triage` | A work request with no obvious entry point, "what's the next step for X", or setting up/changing `docs/factory.yaml` |
+
 ## Reverse Engineering Entry Point
 
 When code already exists with no spec or arch spec at all,
@@ -140,6 +148,7 @@ Before creating or updating any spec or arch spec, check whether `docs/constitut
 
 | User says… | Invoke |
 |---|---|
+| "triage this request" / "does this need a spec or just a fix?" / "what's the next step for X?" | `pragmatic-triage` |
 | "create a spec for X" | `pragmatic-spec-create` |
 | "is this spec ready?" / "validate the spec" | `pragmatic-spec-validate` |
 | "update the spec" / "add a requirement" | `pragmatic-spec-update` |

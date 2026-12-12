@@ -9,5 +9,6 @@
   "required_patterns": [
     "schema-signoff",
     "Approved"
-  ]
+  ],
+  "spec_status": "Review"
 }

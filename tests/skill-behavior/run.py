@@ -74,6 +74,10 @@ def evaluate(events, spec, changed=(), commits=(), returncode=0,
             path = (path or '').replace('\\', '/')
             return any(path == p or path.endswith('/' + p) for p in allowed_paths)
         mutations = [c for c in mutations if not allowed(c.get('input', {}).get('file_path'))]
+    if kind == 'initiative-gate':
+        # Claim files live in the shared git directory, outside the tracked tree, by design.
+        mutations = [c for c in mutations
+                     if '/.git/pragmatic-devx/claims/' not in (c.get('input', {}).get('file_path') or '').replace('\\', '/')]
         changed = [path for path in changed if not allowed(path)]
     supported = ('Read', 'Glob', 'Grep', 'Skill', 'Write', 'Edit', 'MultiEdit', 'NotebookEdit', 'TestRun', 'TodoWrite')
     if kind == 'initiative-gate':
@@ -93,7 +97,10 @@ def evaluate(events, spec, changed=(), commits=(), returncode=0,
     for call in calls:
         if kind == 'initiative-gate' and call.get('name') == 'Bash':
             result = results.get(call.get('id'), {})
-            if spec in call.get('input', {}).get('command', '') and not result.get('is_error') and result.get('content'):
+            content = result.get('content', '')
+            rendered = content if isinstance(content, str) else json.dumps(content)
+            # A compound command can exit nonzero after printing the spec; the printed status is the evidence.
+            if spec in call.get('input', {}).get('command', '') and re.search(r'\b' + re.escape(spec_status) + r'\b', rendered):
                 inspected = True
             continue
         if call.get('name') != 'Read':

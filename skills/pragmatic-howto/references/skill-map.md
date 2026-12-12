@@ -47,9 +47,9 @@ For checking implementation against a named spec, see `pragmatic-spec-check` or 
 - Creation starts from `../pragmatic-triage/references/ai-sdlc-factory-template.yaml`; revision starts from the current file and ends in a diff.
 - Proposes a gate before `pragmatic-spec-build` for each guardrail a spec can show (schema, API contract, external integration, security control); guardrails visible only while coding stay in-session asks.
 - One `AskUserQuestion` call: which gates, how a gate is resolved (➡️ spec `Status: Approved` in a reviewed PR), and whether to keep the default routes.
-- Validates the draft (schema version, known skills in every path, unique names, `source` documents that state the rule, `editable: false` gates intact) and writes only after confirmation.
+- Validates the draft (schema version, known skills in every path, unique names, a `source` on every added gate, any `source` document stating the rule, `editable: false` gates intact) and writes only after confirmation.
 
-**Guard:** Never adds a gate whose `source` does not state its rule — routes the rule to `pragmatic-project-constitution-update` first. Never removes or weakens an `editable: false` gate. Never edits the constitution, specs, or skills.
+**Guard:** Never adds a gate without a `source`; a gate no document states is declared in the file itself, with the decision named in `source`. Never removes or weakens an `editable: false` gate. Never edits the constitution, specs, or skills.
 
 ---
 

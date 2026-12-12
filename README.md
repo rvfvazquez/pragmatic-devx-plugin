@@ -391,7 +391,7 @@ Triage never bypasses a gate, never sets a spec `Status`, and writes no files. T
 
 ### `pragmatic-factory-create`
 
-Creates or revises `docs/ai-sdlc-factory.yaml`, the file `pragmatic-triage` reads. It starts from the default routes, reads the constitution's AI Behavior Guardrails, and proposes a gate for each guardrail a spec can show (schema, API contract, external integration, security control), each with a `source` pointing to the rule. Guardrails that only surface while coding, such as adding a library, stay in-session asks. A gate whose rule is not written anywhere is routed to `pragmatic-project-constitution-update` first.
+Creates or revises `docs/ai-sdlc-factory.yaml`, the file `pragmatic-triage` reads. It starts from the default routes, reads the constitution's AI Behavior Guardrails, and proposes a gate for each guardrail a spec can show (schema, API contract, external integration, security control), each with a `source` pointing to the rule. You can also declare a gate of your own that no document states yet; its `source` names the decision, and the lifecycle skills read it from the file. Guardrails that only surface while coding, such as adding a library, stay in-session asks.
 
 **Triggers when you say things like:**
 - "Set up our AI-SDLC factory"

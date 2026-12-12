@@ -6,8 +6,9 @@
 # Optional: without this file, pragmatic-triage uses the default routes and
 # gates below, which match the plugin's built-in lifecycle.
 #
-# The constitution stays the source of project-wide rules. Every gate a
-# project adds names the constitution section it comes from in `source`.
+# The constitution stays the source of project-wide rules. A gate can come
+# from one of them or be declared here alone; either way it names its origin
+# in `source`, and the lifecycle skills honor it.
 
 schemaVersion: "0.1"
 
@@ -49,13 +50,15 @@ routes:
 #   when:     natural-language condition; omit for an unconditional gate
 #   before:   the path step the gate guards (the gate is checked before it)
 #   resolves: the human action that opens the gate, recorded in the repo
-#   source:   where the rule comes from (a constitution section or a skill)
+#   source:   where the rule comes from (a constitution section, a skill, or
+#             the decision that declared it in this file)
 #   editable: false marks a gate built into a skill; a project cannot remove it
 #
 # pragmatic-triage reports which gates apply before each remaining step.
 # Gates marked `editable: false` are enforced by the skill they come from.
-# A project gate is a declared rule: keep the rule itself in the document its
-# `source` names, so every skill that reads that document honors it.
+# Project gates are read from this file by the lifecycle skills, so a gate
+# declared only here still stops work. When it restates a constitution rule,
+# point `source` at that section so the two do not drift apart.
 gates:
   - name: draft-block
     when: The spec Status is Draft, or a critical section has an open [TODO].
@@ -64,12 +67,18 @@ gates:
     source: pragmatic-spec-build HARD-GATE
     editable: false
 
-  # Example of a project gate — uncomment and adapt, keeping `source`:
+  # Examples of project gates — uncomment and adapt, keeping `source`:
   # - name: contract-signoff
   #   when: The change modifies a database schema or a public API contract.
   #   before: pragmatic-spec-build
   #   resolves: A human sets the spec Status to Approved in a reviewed pull request.
   #   source: docs/constitution.md#5-ai-behavior-guardrails
+  #
+  # - name: privacy-review
+  #   when: The feature stores or exposes personal data, such as email addresses.
+  #   before: pragmatic-spec-build
+  #   resolves: The spec changelog records a privacy review by the data-protection owner.
+  #   source: Platform team decision, declared in this file.
 
 # Scorers grade completed work (read by pragmatic-score). Optional: without
 # this section, pragmatic-score uses its built-in build-quality rubric.

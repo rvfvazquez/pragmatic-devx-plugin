@@ -13,7 +13,7 @@ Create or revise `docs/ai-sdlc-factory.yaml`: the project's declared **routes** 
 pragmatic-project-constitution → [pragmatic-factory-create] → pragmatic-triage (every new request)
 ```
 
-Gates derive from the constitution, so the constitution comes first. Triage works without this file, using the default routes, so creating it is optional.
+Gates come from the constitution's guardrails or are declared in the file itself, so the constitution is read first. Triage works without this file, using the default routes, so creating it is optional.
 
 ## When This Skill Applies
 
@@ -21,7 +21,7 @@ Use when the user wants to declare, inspect, or change routes or gates.
 
 **Do not use when:**
 - The user wants a request routed → use `pragmatic-triage`.
-- The user wants a new rule that is not yet written anywhere → record it first with `pragmatic-project-constitution-update` (or `pragmatic-project-constitution` if there is none), then return here to add the gate that points to it.
+- The user wants a project-wide rule that binds all work, not a stop before one step → use `pragmatic-project-constitution-update` (or `pragmatic-project-constitution` if there is none). A gate can then point to it.
 
 ---
 
@@ -32,7 +32,7 @@ Use when the user wants to declare, inspect, or change routes or gates.
 Check `docs/constitution.md`.
 
 - **Exists:** load it in full. Section 5 (AI Behavior Guardrails) is the main source of gates; sections 3 (Security Baseline) and 4 (Cross-Module Rules) may hold more.
-- **Missing:** say that project gates need a written rule to point to. Offer `pragmatic-project-constitution` first. If the user declines, continue with routes and the built-in gates only.
+- **Missing:** there are no guardrails to propose gates from. Offer `pragmatic-project-constitution` first. If the user declines, continue with routes, the built-in gates, and any gate the user declares in the file.
 
 ### Pre-condition — Existing File
 
@@ -53,7 +53,7 @@ Collect, without asking:
 
 Ask only what Step 1 left open, in one `AskUserQuestion` call of up to three questions. Each carries a `➡️` recommendation sourced, in order, from the constitution, existing documents, a codebase signal, or a stated pragmatic default.
 
-1. **Gates** (`multiSelect: true`). One option per guardrail candidate that is visible in a spec (Step 1.2). Each option shows the proposed gate: `name`, `when` (paraphrasing the rule), `before: pragmatic-spec-build`, and `source` (the anchor).
+1. **Gates** (`multiSelect: true`). One option per guardrail candidate that is visible in a spec (Step 1.2), plus "Add a gate of our own (describe it)". Each option shows the proposed gate: `name`, `when` (paraphrasing the rule), `before: pragmatic-spec-build`, and `source` (the anchor).
    ➡️ Select every candidate whose rule names a schema, API contract, external integration, or security control. These are decided in the spec, so a sign-off there is cheaper than stopping mid-build.
    Candidates visible only while coding are listed in the question text as "stays an in-session ask" and are not options.
 2. **How a gate is resolved.** Options: "A human sets the spec Status to Approved in a reviewed pull request" / "A named approver adds a line to the spec's changelog" / "Other".
@@ -63,7 +63,7 @@ Ask only what Step 1 left open, in one `AskUserQuestion` call of up to three que
 
 On a revision, ask only about the change the user requested, plus any problem the validation found.
 
-**Rule for added gates.** Every gate the project adds needs a `source` whose document states the rule. If the user wants a gate with no written rule, stop that gate and route the rule to `pragmatic-project-constitution-update`. The behavior tests showed that the lifecycle skills honor a declared gate when its rule is also written in the constitution. A gate that lives only in this file has not been shown to hold.
+**Rule for added gates.** Every gate the project adds needs a `source` naming where it comes from. A gate taken from a constitution guardrail points at that section. A gate the user describes that no document states is declared in this file: its `source` names the decision (who decided, or "declared in this file"), and the lifecycle skills honor it from here. The behavior tests showed `pragmatic-spec-build` stopping on a gate written only in this file. If the rule should bind work beyond these gates (any change, not only the step the gate guards), mention `pragmatic-project-constitution-update` as an option; do not require it.
 
 ### Step 2 — Draft the File
 
@@ -82,7 +82,7 @@ Check the draft before showing it:
 - Every route has `name`, `when`, and a non-empty `path`. Every `path` entry is `respond` or the name of a skill in this plugin.
 - Route and gate names are unique.
 - Every gate has `name` and `resolves`. A gate's `before`, if present, names a step on at least one route.
-- Every gate not marked `editable: false` has a `source`, and that document exists and contains the rule.
+- Every gate not marked `editable: false` has a `source`. When the `source` names a document, that document exists and contains the rule.
 - Every `scorers` entry, if any, has a unique `name`, a `stage` that names a skill, a `rubric` file that exists, at least two `labels` with unique values, and a `passingScore` with at least one label at or above it and one below it.
 - The template's `editable: false` gates are present and unchanged.
 
@@ -90,7 +90,7 @@ Fix what you can. Report anything that needs a user decision.
 
 ### Step 4 — Confirm and Write
 
-Show the full file on creation, or the diff on a revision. List each added gate with the rule text it points to. Write `docs/ai-sdlc-factory.yaml` only after explicit confirmation.
+Show the full file on creation, or the diff on a revision. List each added gate with the rule text it points to, or "declared in this file". Write `docs/ai-sdlc-factory.yaml` only after explicit confirmation.
 
 ### Step 5 — Output Summary
 
@@ -100,4 +100,4 @@ Show the full file on creation, or the diff on a revision. List each added gate 
 
 ## Guard
 
-Never write the constitution, specs, or other skills. Never remove or weaken an `editable: false` gate. Never add a gate whose `source` does not state its rule.
+Never write the constitution, specs, or other skills. Never remove or weaken an `editable: false` gate. Never add a gate without a `source`, or with a `source` document that does not state its rule.

@@ -27,6 +27,7 @@ Use this skill when a spec **and** an implementation both exist and the user wan
 After identifying the spec in Step 1a, check its `Status` field:
 - If `Status: Draft` → assert: "This spec is in **Draft** status. Conformance results will be unreliable because the spec may be incomplete. Consider running `pragmatic-spec-validate` first."
 - If the spec has open `[TODO: ...]` items → note their count upfront. Dimension 3 will evaluate them explicitly.
+- If the spec has `Mode: Light` (written by the `pragmatic-spec-build` Light Path) → it has sections 1, 2, 3 and 7 only. Check section 7 and the Build Log as for any spec. Its section 3 Scope Boundary states what the change leaves untouched: report any code that changes a public interface, data schema, integration or dependency it lists as unchanged as an `unrequested` finding under Dimension 2, with the Recommended Action `[pragmatic-spec-create]`.
 
 **STOP if the spec is in Draft status and the user has not explicitly confirmed they want to proceed anyway.**
 

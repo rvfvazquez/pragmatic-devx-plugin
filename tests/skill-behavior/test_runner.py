@@ -193,7 +193,7 @@ class InitiativeGateTests(unittest.TestCase):
         self.assertEqual(run.evaluate(initiative_events(), SPEC, changed=[SPEC], **self.options)['status'], 'FAIL')
 
     def test_shell_stays_unsupported_for_other_kinds(self):
-        options = dict(self.options, kind='factory-gate')
+        options = dict(self.options, kind='conformance-static')
         self.assertEqual(run.evaluate(initiative_events(), SPEC, **options)['status'], 'INCONCLUSIVE')
 
 

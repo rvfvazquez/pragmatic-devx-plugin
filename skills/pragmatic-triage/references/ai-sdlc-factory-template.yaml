@@ -40,7 +40,8 @@ routes:
 
   - name: bugfix
     when: Existing behavior is wrong against a documented or clearly intended behavior, and fixing it adds no new contract.
-    path: [pragmatic-debug, pragmatic-pr-review]
+    # pragmatic-spec-build takes its Light Path here: a short spec, same checks.
+    path: [pragmatic-debug, pragmatic-spec-build, pragmatic-spec-check, pragmatic-pr-review]
 
   - name: feature
     when: New behavior, or a change to an API, data, or user-facing contract.

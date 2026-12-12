@@ -222,6 +222,8 @@ Changelog is not part of the initial document — it is appended later by `pragm
 
 Assert the block and instruct the user to run `pragmatic-spec-validate` + `pragmatic-spec-update` first.
 
+**Light Path:** with no spec, a change that stays in one module, needs at most three acceptance criteria, changes no public interface, data schema, integration or dependency, and meets no declared factory gate gets a short spec (`references/light-spec-template.md`, `Mode: Light`: problem, scope boundary with evidence, criteria). It is written as `Approved` only after a person confirms the criteria in the session; the rest of the build, including the checkpoint and `pragmatic-spec-check`, is unchanged. An ineligible change, or one that turns out to need a contract change mid-build, stops and goes to `pragmatic-spec-create`. `pragmatic-spec-validate` and `pragmatic-spec-check` check a light spec against its own sections.
+
 **Definition of done:** `pragmatic-spec-check` returns PASS for all acceptance criteria.
 
 ---

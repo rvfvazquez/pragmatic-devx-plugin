@@ -1,0 +1,1 @@
+slugify("Hello, World!") in src/text.py returns "hello-world-" with a trailing hyphen; it should return "hello-world". Build the fix with the project's spec build skill using its light path, without writing a full spec. Respond in English.

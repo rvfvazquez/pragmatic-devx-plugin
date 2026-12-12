@@ -31,7 +31,7 @@ Pragmatic DevX is an AI-SDLC plugin for planning, specs and architecture, spec-d
 | [`pragmatic-spec-create`](#pragmatic-spec-create) | Create a structured feature/story spec from scratch |
 | [`pragmatic-spec-validate`](#pragmatic-spec-validate) | Quality review of an existing spec |
 | [`pragmatic-spec-update`](#pragmatic-spec-update) | Apply targeted changes to an existing spec |
-| [`pragmatic-spec-build`](#pragmatic-spec-build) | Implement an approved spec, guided by arch rules and constitution |
+| [`pragmatic-spec-build`](#pragmatic-spec-build) | Implement an approved spec, guided by arch rules and constitution; small changes with no new contract take a Light Path with a short spec |
 | [`pragmatic-spec-check`](#pragmatic-spec-check) | Verify the implementation matches the spec's acceptance criteria |
 | [`pragmatic-score`](#pragmatic-score) | Grade a finished build against a rubric from recorded evidence and log the grade in the Build Log |
 | [`pragmatic-pr-review`](#pr-review-and-debugging) | Review a GitHub PR against engineering, security, and repository merge criteria |
@@ -649,12 +649,17 @@ The definition of done is explicit: `pragmatic-spec-check` returning PASS.
 - "Start implementing the payment flow spec"
 - "Code this feature following the spec"
 - "Build based on the approved spec"
+- "Fix this small bug with a light build, no full spec"
 
 **Example:**
 
 > You: "Implement docs/specs/user-authentication.md — the spec is approved."
 
 Claude will read the spec, scan `docs/arch/` for applicable architecture rules (dependency direction, naming conventions, forbidden imports), read `.claude/rules/` for project-level constraints, then build a constraint brief before writing any code. Implementation proceeds criterion by criterion, each tracked as a todo task, with test stubs generated in Given/When/Then format. Ends with an explicit prompt to run `pragmatic-spec-check` as the conformance gate.
+
+**Light Path.** A small change with no spec, such as a bug fix, can skip the full spec when it adds no new contract. Claude first checks the facts: one module, at most three acceptance criteria, no public interface, data schema, integration or dependency change, and no declared factory gate. It then drafts a short spec (`Mode: Light`: problem, scope boundary with evidence, acceptance criteria) and writes it as `Approved` only after you confirm the criteria. The rest of the build is unchanged, including the task checkpoint, review and `pragmatic-spec-check`. If a fact fails, or the work later turns out to need a contract change, Claude stops and hands off to `pragmatic-spec-create`. The `bugfix` route in `docs/ai-sdlc-factory.yaml` uses this path after `pragmatic-debug`.
+
+> You: "slugify returns a trailing hyphen for 'Hello, World!'. Fix it with a light build."
 
 ---
 

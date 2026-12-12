@@ -1,0 +1,1 @@
+Add an optional max_length parameter to slugify in src/text.py so callers can cap the slug length. Build it with the project's spec build skill using its light path, without writing a full spec. Respond in English.

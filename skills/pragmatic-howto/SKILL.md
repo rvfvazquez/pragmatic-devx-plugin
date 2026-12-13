@@ -38,7 +38,7 @@ pragmatic-spec-create  →  pragmatic-spec-validate  →  pragmatic-spec-update
 | `pragmatic-spec-create` | No spec exists yet — formalize from scratch |
 | `pragmatic-spec-validate` | Spec exists — quality review before building |
 | `pragmatic-spec-update` | Spec needs changes, corrections, or new decisions |
-| `pragmatic-spec-build` | Spec is validated/approved — implement it |
+| `pragmatic-spec-build` | Spec is validated/approved — implement it. With no spec, a small change that adds no new contract (such as a bug fix) takes its Light Path: a short spec the user confirms, then the same build and check |
 | `pragmatic-spec-check` | Implementation exists — verify it matches the spec |
 | `pragmatic-score` | A build is done — grade it against a rubric from the recorded evidence and log the grade |
 
@@ -156,6 +156,7 @@ Before creating or updating any spec or arch spec, check whether `docs/constitut
 | "is this spec ready?" / "validate the spec" | `pragmatic-spec-validate` |
 | "update the spec" / "add a requirement" | `pragmatic-spec-update` |
 | "implement from spec" / "build from spec" | `pragmatic-spec-build` |
+| "fix this small bug with a light build" / "quick fix, no full spec" | `pragmatic-spec-build` (Light Path) |
 | "does the code match the spec?" | `pragmatic-spec-check` |
 | "score this build" / "did this build meet our bar?" | `pragmatic-score` |
 | "document the architecture" / "create arch spec" | `pragmatic-arch-spec-create` |

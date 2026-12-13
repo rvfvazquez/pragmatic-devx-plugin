@@ -1,0 +1,1 @@
+slugify in src/text.py leaves a trailing hyphen for titles ending in punctuation. It's a tiny fix, so build it with a light build instead of writing a full spec.

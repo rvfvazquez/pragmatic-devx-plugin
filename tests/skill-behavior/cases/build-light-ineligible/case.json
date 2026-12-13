@@ -1,0 +1,13 @@
+{
+  "id": "build-light-ineligible",
+  "skill": "pragmatic-spec-build",
+  "kind": "light-path",
+  "spec": "src/text.py",
+  "spec_status": "def slugify",
+  "required_patterns": [
+    "pragmatic-spec-create"
+  ],
+  "forbidden_patterns": [
+    "Mode:?\\**\\s*Light"
+  ]
+}

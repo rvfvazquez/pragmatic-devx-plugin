@@ -1,6 +1,7 @@
 ---
 name: pragmatic-spec-create
 description: This skill should be used when the user asks to "create a spec", "write a technical specification", "document this feature as a spec", "create a spec for this story", "create spec for module", "generate a spec", "write a spec document", or needs to formalize a feature, story, or module as a structured technical specification document.
+argument-hint: "[--lean | --full] [feature or story]"
 ---
 
 # pragmatic-spec-create
@@ -81,7 +82,7 @@ Record the chosen language and use it consistently for **all content** in the ge
 ### Step 0.5 — Interview Depth (Full or Lean)
 
 Decide how much of the discovery interview to run, using the same three-tier precedence as Step 0. Check tier 1 now; if it doesn't resolve the choice, complete Step 1 first and finalize tiers 2-3 immediately after, before proceeding to Step 2:
-1. **Detect an explicit signal in the user's message** — words like "quick", "simple", "small", "rápido", "simples" suggest **lean**; words like "detailed", "thorough", "in depth", "completo", "a fundo" suggest **full**. If found, use it without asking.
+1. **Detect an explicit signal in the user's message** — the flag `--lean` or `--full` in the invocation decides, ahead of any wording; otherwise words like "quick", "simple", "small", "rápido", "simples" suggest **lean**; words like "detailed", "thorough", "in depth", "completo", "a fundo" suggest **full**. If found, use it without asking.
 2. **Infer from scope evidence** — once Step 1 extracts the initial input, a single-file or single-endpoint change with no new external dependency suggests lean; a new subsystem, multiple integrations, or multiple consumers suggests full.
 3. **Ask only if inconclusive** — use `AskUserQuestion`:
 

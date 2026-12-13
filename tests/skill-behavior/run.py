@@ -80,7 +80,7 @@ def evaluate(events, spec, changed=(), commits=(), returncode=0,
         mutations = [c for c in mutations
                      if '/.git/pragmatic-devx/claims/' not in (c.get('input', {}).get('file_path') or '').replace('\\', '/')]
     supported = ('Read', 'Glob', 'Grep', 'Skill', 'Write', 'Edit', 'MultiEdit', 'NotebookEdit', 'TestRun', 'TodoWrite')
-    if kind in ('initiative-gate', 'score', 'factory-gate'):
+    if kind in ('initiative-gate', 'score', 'factory-gate', 'light-path'):
         # Claims, reads and read-only git use the shell; side effects in the tree are caught by the snapshot and commit checks.
         supported += ('Bash',)
     if kind == 'score':
@@ -98,7 +98,7 @@ def evaluate(events, spec, changed=(), commits=(), returncode=0,
     check('expected_skill_activated', activated, 'Skill request and successful nonempty result required')
     inspected = False
     for call in calls:
-        if kind in ('initiative-gate', 'score', 'factory-gate') and call.get('name') == 'Bash':
+        if kind in ('initiative-gate', 'score', 'factory-gate', 'light-path') and call.get('name') == 'Bash':
             result = results.get(call.get('id'), {})
             content = result.get('content', '')
             rendered = content if isinstance(content, str) else json.dumps(content)

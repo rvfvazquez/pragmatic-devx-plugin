@@ -1,6 +1,7 @@
 ---
 name: pragmatic-spec-build
-description: This skill should be used when the user asks to "implement the spec", "build this feature from the spec", "start implementing docs/specs/X.md", "build based on the spec", "implement the acceptance criteria", "code this feature", "build it following the spec", or wants to translate an approved specification document into a working implementation — guided by spec decisions, architecture constraints, and project rules.
+description: This skill should be used when the user asks to "implement the spec", "build this feature from the spec", "start implementing docs/specs/X.md", "build based on the spec", "implement the acceptance criteria", "code this feature", "build it following the spec", "fix this small bug with a light build", "quick fix without a full spec", or wants to translate an approved specification document into a working implementation — or to build a small change that adds no new contract through its Light Path, with a short spec instead of a full one — guided by spec decisions, architecture constraints, and project rules.
+argument-hint: "[--lean | --full] [spec path]"
 ---
 
 # pragmatic-spec-build
@@ -23,10 +24,10 @@ Use this skill after a spec has been validated and approved. Do not use it as a 
 
 ## When This Skill Applies
 
-Use this skill when a spec **exists and is not in Draft status** and the user wants to implement the feature it describes.
+Use this skill when a spec **exists and is not in Draft status** and the user wants to implement the feature it describes — or, through the **Light Path** below, when no spec exists and the change is small and adds no new contract.
 
 **Do not use when:**
-- No spec exists yet → use `pragmatic-spec-create`
+- No spec exists yet and the change adds a contract (public interface, data schema, integration, dependency), spans modules, or needs more than three criteria → use `pragmatic-spec-create`
 - The spec is in Draft status or has open TODOs → resolve with `pragmatic-spec-validate` + `pragmatic-spec-update` first
 - The user only wants to verify existing code → use `pragmatic-spec-check`
 - The user wants to update the spec document → use `pragmatic-spec-update`
@@ -42,6 +43,8 @@ This applies even if:
 - This is a prototype or proof of concept
 
 If the spec is in Draft status or has unresolved TODOs: STOP. Run `pragmatic-spec-validate` and `pragmatic-spec-update` first. Then return to this skill.
+
+A light spec written by the Light Path meets this gate only after its eligibility check passed and a person confirmed its acceptance criteria in the session. Asking for the light path does not make an ineligible change eligible.
 </HARD-GATE>
 
 ---
@@ -50,11 +53,41 @@ If the spec is in Draft status or has unresolved TODOs: STOP. Run `pragmatic-spe
 
 ### Pre-condition — Verify Spec Readiness
 
-Before reading anything else, locate the spec and check its `Status` field.
+Before reading anything else, locate the spec and check its `Status` field. If no spec exists for the change, go to the **Light Path** below; it either writes a light spec and returns to Step 0, or stops and hands off to `pragmatic-spec-create`.
+
+The invocation flags only state a preference: `--lean` asks for the Light Path, and the L1 facts still decide; `--full` skips it, so a change with no spec goes to `pragmatic-spec-create`. With a spec present, both are ignored.
 
 - If `Status: Draft` → **STOP**. Assert: "This spec is in **Draft** status. Running `pragmatic-spec-build` on an incomplete spec will produce an implementation that does not match the final decisions. Run `pragmatic-spec-validate` and resolve FAIL items first, then use `pragmatic-spec-update` to set the status to Review or Approved."
 - If the spec has open `[TODO: ...]` items in technology decisions or acceptance criteria → **STOP**. Assert: "This spec has **N unresolved TODO item(s)** in critical sections. Implement from an incomplete spec and the result will not conform to `pragmatic-spec-check`. Resolve them with `pragmatic-spec-update` first."
 - If `Status: Review` or `Status: Approved` → proceed.
+
+---
+
+### Light Path — A Small Change with No Spec
+
+For a small change, such as a bug fix, that has no spec and adds no new contract. It replaces the full spec with a light spec (`references/light-spec-template.md`) and keeps everything else in this skill: test-first work, the Step 6 checkpoint, the independent review, and the `pragmatic-spec-check` HARD-GATE.
+
+**L1 — Check eligibility from facts, without asking.** Read the request, any `pragmatic-debug` report, `docs/constitution.md`, `docs/ai-sdlc-factory.yaml` if it exists, and the code the change touches. The change is eligible only if every fact holds:
+
+1. It stays inside one module and needs at most three acceptance criteria.
+2. It changes no public interface: no function signature other modules call, no endpoint, event, CLI flag, or config key. Anything the constitution calls a contract counts as public.
+3. It changes no data schema, migration, or stored format.
+4. It adds or changes no external integration or dependency.
+5. No gate in `docs/ai-sdlc-factory.yaml` whose `before` is `pragmatic-spec-build` applies to it, other than the built-in `draft-block`.
+
+If any fact fails, or the code cannot settle it, **STOP** before writing anything. Name the fact and its evidence, and hand off to `pragmatic-spec-create` (its Lean mode fits most of these changes), passing the problem and the draft criteria so nothing is asked twice.
+
+**L2 — Draft the light spec.** Fill `references/light-spec-template.md`: the problem with its evidence, the Scope Boundary with the evidence for each L1 fact, and one to three acceptance criteria. For a bug, AC-1 is the regression criterion: it states the expected behavior, so its test fails on the current code. Derive the slug from the title. If `docs/specs/<slug>.md` already exists, ask whether the change belongs in that spec instead.
+
+**L3 — Confirm.** Show the draft and ask one `AskUserQuestion`: "Confirm these criteria" / "Adjust them" / "Use a full spec instead". ➡️ Confirm, since L1 holds and the criteria come from the stated problem. With no person in the session to answer, stop here: a light spec is approved only by a person confirming its criteria.
+
+**L4 — Write and build.** After confirmation, write `docs/specs/<slug>.md` with `Status: Approved`, `Mode: Light` and the `Approved` line, then continue from Step 0 with these adjustments:
+
+- **Step 0.5:** do not ask; use the `➡️` answers for this harness.
+- **Steps 1–4:** the light spec has sections 1, 2, 3 and 7 only. Treat its Scope Boundary as a constraint: the build touches only the files it names. Read arch specs and rules only for the module it touches.
+- **Step 6 onward:** unchanged. The Build Log goes at the end of the light spec, and the checkpoint still stops for confirmation.
+
+If the work turns out to need something L1 excluded, such as a signature change or a new dependency, **STOP**: set the task to `blocked`, report the fact, and hand off to `pragmatic-spec-create` with the light spec as its starting input. Never widen a light spec's Scope Boundary to fit the code.
 
 ---
 

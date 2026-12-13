@@ -415,6 +415,8 @@ Creates a structured technical specification document for a feature, story, or m
 
 Generates a full spec at `docs/specs/<feature-slug>.md` covering problem statement, goals, proposed solution, detailed design, and acceptance criteria.
 
+The interview runs in Lean mode (fewer questions) or Full mode, chosen from your wording or asked. Called directly, `--lean` or `--full` sets it (`/pragmatic-spec-create --lean add a health endpoint`). Both modes fill every section of the spec.
+
 **Triggers when you say things like:**
 - "Create a spec for the notifications module"
 - "Write a technical specification for this feature"
@@ -657,7 +659,7 @@ The definition of done is explicit: `pragmatic-spec-check` returning PASS.
 
 Claude will read the spec, scan `docs/arch/` for applicable architecture rules (dependency direction, naming conventions, forbidden imports), read `.claude/rules/` for project-level constraints, then build a constraint brief before writing any code. Implementation proceeds criterion by criterion, each tracked as a todo task, with test stubs generated in Given/When/Then format. Ends with an explicit prompt to run `pragmatic-spec-check` as the conformance gate.
 
-**Light Path.** A small change with no spec, such as a bug fix, can skip the full spec when it adds no new contract. Claude first checks the facts: one module, at most three acceptance criteria, no public interface, data schema, integration or dependency change, and no declared factory gate. It then drafts a short spec (`Mode: Light`: problem, scope boundary with evidence, acceptance criteria) and writes it as `Approved` only after you confirm the criteria. The rest of the build is unchanged, including the task checkpoint, review and `pragmatic-spec-check`. If a fact fails, or the work later turns out to need a contract change, Claude stops and hands off to `pragmatic-spec-create`. The `bugfix` route in `docs/ai-sdlc-factory.yaml` uses this path after `pragmatic-debug`.
+**Light Path.** A small change with no spec, such as a bug fix, can skip the full spec when it adds no new contract. Claude first checks the facts: one module, at most three acceptance criteria, no public interface, data schema, integration or dependency change, and no declared factory gate. It then drafts a short spec (`Mode: Light`: problem, scope boundary with evidence, acceptance criteria) and writes it as `Approved` only after you confirm the criteria. The rest of the build is unchanged, including the task checkpoint, review and `pragmatic-spec-check`. If a fact fails, or the work later turns out to need a contract change, Claude stops and hands off to `pragmatic-spec-create`. The `bugfix` route in `docs/ai-sdlc-factory.yaml` uses this path after `pragmatic-debug`. Called directly, `--light` asks for this path (the eligibility facts still decide) and `--full` skips it, sending a change with no spec to `pragmatic-spec-create`.
 
 > You: "slugify returns a trailing hyphen for 'Hello, World!'. Fix it with a light build."
 

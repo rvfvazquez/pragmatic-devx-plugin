@@ -1,6 +1,7 @@
 ---
 name: pragmatic-spec-build
 description: This skill should be used when the user asks to "implement the spec", "build this feature from the spec", "start implementing docs/specs/X.md", "build based on the spec", "implement the acceptance criteria", "code this feature", "build it following the spec", "fix this small bug with a light build", "quick fix without a full spec", or wants to translate an approved specification document into a working implementation — or to build a small change that adds no new contract through its Light Path, with a short spec instead of a full one — guided by spec decisions, architecture constraints, and project rules.
+argument-hint: "[--light | --full] [spec path]"
 ---
 
 # pragmatic-spec-build
@@ -53,6 +54,8 @@ A light spec written by the Light Path meets this gate only after its eligibilit
 ### Pre-condition — Verify Spec Readiness
 
 Before reading anything else, locate the spec and check its `Status` field. If no spec exists for the change, go to the **Light Path** below; it either writes a light spec and returns to Step 0, or stops and hands off to `pragmatic-spec-create`.
+
+The invocation flags only state a preference: `--light` asks for the Light Path, and the L1 facts still decide; `--full` skips it, so a change with no spec goes to `pragmatic-spec-create`. With a spec present, both are ignored.
 
 - If `Status: Draft` → **STOP**. Assert: "This spec is in **Draft** status. Running `pragmatic-spec-build` on an incomplete spec will produce an implementation that does not match the final decisions. Run `pragmatic-spec-validate` and resolve FAIL items first, then use `pragmatic-spec-update` to set the status to Review or Approved."
 - If the spec has open `[TODO: ...]` items in technology decisions or acceptance criteria → **STOP**. Assert: "This spec has **N unresolved TODO item(s)** in critical sections. Implement from an incomplete spec and the result will not conform to `pragmatic-spec-check`. Resolve them with `pragmatic-spec-update` first."

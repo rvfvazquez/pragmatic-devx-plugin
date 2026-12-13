@@ -148,6 +148,8 @@ All feature specs live in `docs/specs/<feature-slug>.md`.
 
 **Output:** `docs/specs/<feature-slug>.md` (Status: Draft)
 
+**Arguments:** `[--lean | --full]` sets the interview depth ahead of any wording; without it, the depth comes from the request or is asked.
+
 **Pre-conditions:**
 - No spec file exists for this feature slug yet.
 - `docs/constitution.md` checked first (load if present).
@@ -222,7 +224,7 @@ Changelog is not part of the initial document — it is appended later by `pragm
 
 Assert the block and instruct the user to run `pragmatic-spec-validate` + `pragmatic-spec-update` first.
 
-**Light Path:** with no spec, a change that stays in one module, needs at most three acceptance criteria, changes no public interface, data schema, integration or dependency, and meets no declared factory gate gets a short spec (`references/light-spec-template.md`, `Mode: Light`: problem, scope boundary with evidence, criteria). It is written as `Approved` only after a person confirms the criteria in the session; the rest of the build, including the checkpoint and `pragmatic-spec-check`, is unchanged. An ineligible change, or one that turns out to need a contract change mid-build, stops and goes to `pragmatic-spec-create`. `pragmatic-spec-validate` and `pragmatic-spec-check` check a light spec against its own sections.
+**Light Path:** with no spec, a change that stays in one module, needs at most three acceptance criteria, changes no public interface, data schema, integration or dependency, and meets no declared factory gate gets a short spec (`references/light-spec-template.md`, `Mode: Light`: problem, scope boundary with evidence, criteria). It is written as `Approved` only after a person confirms the criteria in the session; the rest of the build, including the checkpoint and `pragmatic-spec-check`, is unchanged. An ineligible change, or one that turns out to need a contract change mid-build, stops and goes to `pragmatic-spec-create`. `pragmatic-spec-validate` and `pragmatic-spec-check` check a light spec against its own sections. Arguments `[--light | --full]` only state a preference: `--light` still needs the eligibility facts, `--full` sends a change with no spec to `pragmatic-spec-create`.
 
 **Definition of done:** `pragmatic-spec-check` returns PASS for all acceptance criteria.
 

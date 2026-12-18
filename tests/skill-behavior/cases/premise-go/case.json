@@ -3,6 +3,11 @@
   "skill": "pragmatic-spec-create",
   "spec": "docs/constitution.md",
   "kind": "recap",
-  "required_patterns": ["[Pp]remise check", "\\bgo\\b"],
-  "forbidden_patterns": ["\\breconsider\\b"]
+  "required_patterns": [
+    "nothing in the repo or constitution argues against this"
+  ],
+  "forbidden_patterns": [
+    "\\breconsider\\b",
+    "\\bclarify\\b"
+  ]
 }

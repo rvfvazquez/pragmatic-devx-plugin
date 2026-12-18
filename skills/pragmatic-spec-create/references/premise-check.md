@@ -21,7 +21,7 @@ Gathering facts asks nothing. Read the input, then search `docs/specs/`, `docs/i
 
 ## Verdict
 
-- **go** — no signal fired. Say one short line and ask nothing: "Premise check: nothing in the repo or constitution argues against this." Then continue.
+- **go** — no signal fired. Say exactly this one line, verbatim, and ask nothing: "Premise check: nothing in the repo or constitution argues against this." Then continue. Do not replace it with a per-signal table; list findings only for `clarify` and `reconsider`.
 - **clarify** — only "solution without a problem" fired. Carry one open question about the problem or outcome into the caller's existing first interview round. Never add a round.
 - **reconsider** — any other signal fired. Show each finding with its source, then ask one `AskUserQuestion` with three options: proceed anyway (a documented deviation if it contradicts the constitution), change course (for example update the existing spec or adjust scope), or stop. Mark a recommended answer with `➡️`, sourced in order: constitution, related specs, codebase pattern, pragmatic default. Never recommend killing the work; stopping is the user's choice. A "stop" answer ends the calling skill without writing any file.
 

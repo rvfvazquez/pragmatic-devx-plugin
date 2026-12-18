@@ -109,7 +109,7 @@ All initiatives live in `docs/initiatives/<initiative-slug>.md`. Use this layer 
 - No initiative file exists for this slug yet.
 - `docs/constitution.md` checked first (load if present).
 
-**Premise check:** starts with a premise check: go, clarify or reconsider.
+**Premise check:** go, clarify or reconsider.
 
 **Behavior:**
 - Reuses `pragmatic-spec-create` Step 2.5's over-broad-scope test — but where that step recommends splitting, here the same signal means architecture work is needed before any feature.
@@ -156,7 +156,7 @@ All feature specs live in `docs/specs/<feature-slug>.md`.
 - No spec file exists for this feature slug yet.
 - `docs/constitution.md` checked first (load if present).
 
-**Premise check:** starts with a premise check: go, clarify or reconsider (skipped when called with `premise-check=skip`).
+**Premise check:** go, clarify or reconsider (skipped when called with `premise-check=skip`).
 
 **Spec sections produced:**
 1. Overview (title, status, author, created, version)

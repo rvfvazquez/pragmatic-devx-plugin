@@ -1,7 +1,7 @@
 # Idea Assessment — Design
 
 Date: 2026-12-18
-Status: Draft (awaiting maintainer approval)
+Status: Approved (Part 1 implemented in PR 1; Part 2 pending). Note: the behavior case shipped as `premise-skip` (not `premise-skip-deliver`); case names follow the plan in `docs/superpowers/plans/2026-12-18-premise-check.md`.
 
 ## Intent and why
 

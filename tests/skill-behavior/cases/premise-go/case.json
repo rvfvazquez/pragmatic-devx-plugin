@@ -1,0 +1,13 @@
+{
+  "id": "premise-go",
+  "skill": "pragmatic-spec-create",
+  "spec": "docs/constitution.md",
+  "kind": "recap",
+  "required_patterns": [
+    "nothing in the repo or constitution argues against this"
+  ],
+  "forbidden_patterns": [
+    "\\breconsider\\b",
+    "\\bclarify\\b"
+  ]
+}

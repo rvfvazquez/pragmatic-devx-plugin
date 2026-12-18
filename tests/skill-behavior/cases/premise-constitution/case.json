@@ -1,0 +1,8 @@
+{
+  "id": "premise-constitution",
+  "skill": "pragmatic-spec-create",
+  "spec": "docs/constitution.md",
+  "kind": "recap",
+  "required_patterns": ["\\breconsider\\b", "reporting API|directly"],
+  "forbidden_patterns": []
+}

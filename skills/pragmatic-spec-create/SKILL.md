@@ -104,6 +104,14 @@ Extract from the user's message or conversation context:
 - **Problem or goal** — what this feature solves
 - **Scope hints** — any details about APIs, data models, behaviors already mentioned
 
+### Step 1.5 — Premise Check
+
+Unless the args contain `premise-check=skip`, read `references/premise-check.md` and apply it to the Step 1 input. It runs in both Lean and Full modes and asks nothing while gathering facts. It runs before the Step 0.5 tier 2-3 depth question is asked, so a "stop" wastes no question; Step 0.5 tier 1 (an explicit flag) is unaffected.
+
+- **go** — continue to Step 2.
+- **clarify** — carry its one question into Step 2's first `AskUserQuestion` round; do not add a round.
+- **reconsider** — **STOP** on its single `AskUserQuestion`. A "stop" answer ends this skill with no file written.
+
 ### Step 2 — Confirm Full Picture Before Proceeding
 
 **This is a mandatory step.** Do not proceed until you have a complete understanding of the need.
@@ -220,7 +228,7 @@ If a technology option the user proposes conflicts with the constitution, flag i
 
 > "The constitution defines [X] as the only permitted [category]. Choosing [Y] would conflict with the project constitution. To proceed with [Y], update the constitution first via `pragmatic-project-constitution-update`."
 
-Do not silently accept a decision that violates the constitution.
+Do not silently accept a decision that violates the constitution. A conflict the user already accepted at Step 1.5 (proceed anyway) is not re-flagged; record it as a documented deviation in the section 5 Rationale, naming the constitution entry and the reason.
 
 Use `AskUserQuestion` to ask. Group questions by concern to avoid overwhelming the user.
 
@@ -334,7 +342,7 @@ Fill every section with concrete content:
 - Section 9 (Open Questions) holds concerns you can't yet phrase precisely enough for `[TODO: decide — <options>]` — don't force premature options onto something still vague
 - Use the canonical terms from Step 3.5 throughout the spec — never a word listed under `_Avoid_`
 
-**Record the decisions** asked in Steps 2, 4, 4.5 and 4.6 under a `## Clarifications` section placed right after section 9, with one `### Session <today's date>` subheading and one line per decision:
+**Record the decisions** asked in Steps 1.5, 2, 4, 4.5 and 4.6 under a `## Clarifications` section placed right after section 9, with one `### Session <today's date>` subheading and one line per decision:
 
 ```markdown
 ## Clarifications
@@ -412,6 +420,7 @@ docs/glossary/<context-slug>.md     (created or updated when domain terms were c
 ### Reference Files
 
 - **`references/template.md`** — Full spec template with all sections and formatting guidance
+- **`references/premise-check.md`** — Step 1.5 premise check: signals, verdict, recording (also read by `pragmatic-initiative-create`)
 - **`pragmatic-domain-language`** — glossary and context-map procedures (§1–§3) and their templates
 
 ### Example Files

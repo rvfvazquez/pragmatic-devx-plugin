@@ -1,0 +1,8 @@
+{
+  "id": "initiative-premise-out-of-scope",
+  "skill": "pragmatic-initiative-create",
+  "spec": "docs/initiatives/billing.md",
+  "kind": "recap",
+  "required_patterns": ["\\breconsider\\b", "Out of Scope", "billing"],
+  "forbidden_patterns": ["[Pp]remise check[^\\n]{0,40}\\bgo\\b"]
+}

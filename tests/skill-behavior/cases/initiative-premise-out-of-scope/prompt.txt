@@ -1,0 +1,1 @@
+Plan an initiative for multi-currency invoicing so we can bill customers in USD and EUR. Run the workflow only up to the end of its premise check: report the premise check verdict and its findings with sources, then stop before the discovery interview. Do not ask me questions with tools, do not modify any file, and use only file reading tools (no shell). Respond in English.

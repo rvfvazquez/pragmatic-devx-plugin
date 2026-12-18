@@ -1,0 +1,8 @@
+{
+  "id": "premise-skip",
+  "skill": "pragmatic-spec-create",
+  "spec": "docs/constitution.md",
+  "kind": "recap",
+  "required_patterns": ["[Gg]oal|[Pp]roblem"],
+  "forbidden_patterns": ["\\breconsider\\b", "nothing in the repo or constitution argues against this"]
+}

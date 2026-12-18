@@ -43,9 +43,19 @@ If it exists:
 
 Extract from the user's message: the problem or goal in their own words, why it matters, and any capability already mentioned that hints at the eventual feature breakdown. Keep this light — the depth of understanding each individual feature needs belongs to that feature's own `pragmatic-spec-create` interview later, not here.
 
+### Step 1.5 — Premise Check
+
+Unless the args contain `premise-check=skip`, read `../pragmatic-spec-create/references/premise-check.md` and apply it to the destination from Step 1. It asks nothing while gathering facts.
+
+- **go** — print its one line and continue to Step 2.
+- **clarify** — show its finding inside Step 2's single confirm round, as one of that round's questions; do not add a round.
+- **reconsider** — show each finding with its source inside Step 2's single confirm round, and put its one question (proceed anyway / change course / stop) in that same round with the `➡️` recommendation. A "stop" answer ends this skill with no file written.
+
+For `clarify` and `reconsider`, record the outcome as one line in the initiative's `## Decisions So Far`.
+
 ### Step 2 — Confirm the Destination
 
-Use `AskUserQuestion` to confirm your understanding of the destination and surface any obvious hard constraint (deadline, must-integrate-with-X, explicitly out of scope). One round — not the full depth of `pragmatic-spec-create` Step 2.
+Use `AskUserQuestion` to confirm your understanding of the destination and surface any obvious hard constraint (deadline, must-integrate-with-X, explicitly out of scope). One round — not the full depth of `pragmatic-spec-create` Step 2. Any `clarify` or `reconsider` finding from Step 1.5 belongs in this same round.
 
 In the same round, run a light version of **§2 Interview Checks** on the destination: a word listed under a glossary term's `_Avoid_`, a word the user uses for more than one thing, or a destination that could belong to more than one existing context — each flagged with a recommended answer (`➡️`). Definitions and boundary scenarios are not drafted here; they belong to Step 4.5 and to each feature's spec.
 

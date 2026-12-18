@@ -75,7 +75,7 @@ For a small change, such as a bug fix, that has no spec and adds no new contract
 4. It adds or changes no external integration or dependency.
 5. No gate in `docs/ai-sdlc-factory.yaml` whose `before` is `pragmatic-spec-build` applies to it, other than the built-in `draft-block`.
 
-If any fact fails, or the code cannot settle it, **STOP** before writing anything. Name the fact and its evidence, and hand off to `pragmatic-spec-create` (its Lean mode fits most of these changes), passing the problem and the draft criteria so nothing is asked twice.
+If any fact fails, or the code cannot settle it, **STOP** before writing anything. Name the fact and its evidence, and hand off to `pragmatic-spec-create` with `premise-check=skip` in its args (its Lean mode fits most of these changes), passing the problem and the draft criteria so nothing is asked twice.
 
 **L2 — Draft the light spec.** Fill `references/light-spec-template.md`: the problem with its evidence, the Scope Boundary with the evidence for each L1 fact, and one to three acceptance criteria. For a bug, AC-1 is the regression criterion: it states the expected behavior, so its test fails on the current code. Derive the slug from the title. If `docs/specs/<slug>.md` already exists, ask whether the change belongs in that spec instead.
 
@@ -87,7 +87,7 @@ If any fact fails, or the code cannot settle it, **STOP** before writing anythin
 - **Steps 1–4:** the light spec has sections 1, 2, 3 and 7 only. Treat its Scope Boundary as a constraint: the build touches only the files it names. Read arch specs and rules only for the module it touches.
 - **Step 6 onward:** unchanged. The Build Log goes at the end of the light spec, and the checkpoint still stops for confirmation.
 
-If the work turns out to need something L1 excluded, such as a signature change or a new dependency, **STOP**: set the task to `blocked`, report the fact, and hand off to `pragmatic-spec-create` with the light spec as its starting input. Never widen a light spec's Scope Boundary to fit the code.
+If the work turns out to need something L1 excluded, such as a signature change or a new dependency, **STOP**: set the task to `blocked`, report the fact, and hand off to `pragmatic-spec-create` with `premise-check=skip` in its args and the light spec as its starting input. Never widen a light spec's Scope Boundary to fit the code.
 
 ---
 

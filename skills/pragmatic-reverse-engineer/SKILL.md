@@ -129,12 +129,14 @@ afterward — the loop itself stays uncoupled between iterations.
 ### Step 3 — Handoff
 
 Invoke `pragmatic-spec-create` or `pragmatic-arch-spec-create` via the
-Skill tool. Before invoking, state the findings for this one target in the
+Skill tool. When invoking `pragmatic-spec-create`, pass `premise-check=skip`
+in its args (the code being documented exists by definition); do not pass it
+to `pragmatic-arch-spec-create`. Before invoking, state the findings for this one target in the
 shape defined in `references/discovery-heuristics.md` ("Presenting the
 Brief During Handoff"): CONFIRMED items stated outright, INFERRED items
 flagged for confirmation.
 
-The downstream skill then runs its normal steps unmodified. Its own
+The downstream skill then runs its normal steps, except the premise check. Its own
 "restate to confirm" wording (Step 2 of `pragmatic-spec-create`, Step 1.5
 of `pragmatic-arch-spec-create`) and its own codebase-scan-skips-known-tech
 behavior mean it will use the stated findings instead of asking blind — but

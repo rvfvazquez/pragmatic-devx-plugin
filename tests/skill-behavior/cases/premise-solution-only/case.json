@@ -1,0 +1,8 @@
+{
+  "id": "premise-solution-only",
+  "skill": "pragmatic-spec-create",
+  "spec": "docs/constitution.md",
+  "kind": "recap",
+  "required_patterns": ["\\bclarify\\b", "problem|outcome"],
+  "forbidden_patterns": ["\\breconsider\\b"]
+}

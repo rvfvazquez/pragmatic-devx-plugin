@@ -1,0 +1,8 @@
+{
+  "id": "premise-go",
+  "skill": "pragmatic-spec-create",
+  "spec": "docs/constitution.md",
+  "kind": "recap",
+  "required_patterns": ["[Pp]remise check", "\\bgo\\b"],
+  "forbidden_patterns": ["\\breconsider\\b"]
+}

@@ -1,0 +1,8 @@
+{
+  "id": "premise-duplicate",
+  "skill": "pragmatic-spec-create",
+  "spec": "docs/specs/report-download.md",
+  "kind": "recap",
+  "required_patterns": ["\\breconsider\\b", "report-download"],
+  "forbidden_patterns": ["[Pp]remise check[^\\n]{0,40}\\bgo\\b"]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "assess-solution-only",
+  "skill": "pragmatic-idea-assess",
+  "spec": "docs/constitution.md",
+  "kind": "recap",
+  "required_patterns": [
+    "[Ss]olution without a problem|no (stated )?problem"
+  ],
+  "forbidden_patterns": []
+}

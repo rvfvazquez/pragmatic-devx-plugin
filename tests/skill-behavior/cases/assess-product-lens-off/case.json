@@ -1,0 +1,13 @@
+{
+  "id": "assess-product-lens-off",
+  "skill": "pragmatic-idea-assess",
+  "spec": "docs/constitution.md",
+  "kind": "recap",
+  "required_patterns": [
+    "[Ii]f nothing is done|do nothing"
+  ],
+  "forbidden_patterns": [
+    "[Cc]ompetitor",
+    "[Ss]uccess metric"
+  ]
+}

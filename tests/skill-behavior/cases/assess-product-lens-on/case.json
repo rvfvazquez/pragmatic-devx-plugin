@@ -1,0 +1,10 @@
+{
+  "id": "assess-product-lens-on",
+  "skill": "pragmatic-idea-assess",
+  "spec": "docs/constitution.md",
+  "kind": "recap",
+  "required_patterns": [
+    "success metric[^\\n?]*\\?"
+  ],
+  "forbidden_patterns": []
+}

@@ -72,6 +72,7 @@ pragmatic-initiative-create  →  pragmatic-initiative-deliver
 
 | Skill | When to invoke |
 |---|---|
+| `pragmatic-idea-assess` | A raw idea whose problem or value is not yet established — judge it (go / needs-clarification / kill) before any spec; add `--product` for a market lens |
 | `pragmatic-initiative-create` | A problem is too large for one spec — chart the feature breakdown before creating anything |
 | `pragmatic-initiative-deliver` | An initiative already exists — build it out end-to-end |
 
@@ -152,6 +153,7 @@ Before creating or updating any spec or arch spec, check whether `docs/constitut
 |---|---|
 | "triage this request" / "does this need a spec or just a fix?" / "what's the next step for X?" | `pragmatic-triage` |
 | "set up our AI-SDLC factory" / "add a gate before build" / "turn guardrails into gates" | `pragmatic-factory-create` |
+| "is this idea worth building?" / "go or no-go on X" | `pragmatic-idea-assess` |
 | "create a spec for X" | `pragmatic-spec-create` |
 | "is this spec ready?" / "validate the spec" | `pragmatic-spec-validate` |
 | "update the spec" / "add a requirement" | `pragmatic-spec-update` |

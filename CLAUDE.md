@@ -26,7 +26,7 @@ Every `*-create` skill scans the codebase, the constitution, and related specs *
 
 ## What Belongs Here
 
-- Skills that operate on `docs/specs/`, `docs/arch/`, `docs/constitution.md`, or `docs/initiatives/`
+- Skills that operate on `docs/specs/`, `docs/arch/`, `docs/constitution.md`, `docs/initiatives/`, or `docs/ideas/`
 - Guards, pre-conditions, and lifecycle transitions in those skill flows
 - Reusable AI-SDLC workflows with a defined entry point, verifiable evidence, and an actionable output, including pull request review and software diagnosis
 - Multi-platform adapters (`.claude-plugin`, `.codex-plugin`, `.cursor-plugin`, `GEMINI.md`) for existing skills
@@ -42,7 +42,7 @@ Every `*-create` skill scans the codebase, the constitution, and related specs *
 
 **Internal build and review specialists.** `pragmatic-spec-build` may delegate implementation and task review within its build. `pragmatic-pr-review` may delegate engineering and security assessment within its PR review. `pragmatic-score` may delegate grading to `scorer` within its grade. Keep these specialists internal and scoped to their calling workflow. Documentation skills (`*-create`, `*-validate`, `*-update`, `*-check`) do not invoke them. Apply the same evidence requirements as for skill changes.
 
-**Internal fact lookup for discovery interviews.** A discovery interview may dispatch `fact-finder` to resolve an externally verifiable fact, such as a compliance requirement or third-party API behavior. The subagent returns facts and sources. The interview retains ownership of recommendations and asks the user to resolve genuine decisions. Changes to fact lookup follow the same evidence requirements as other skill changes.
+**Internal fact lookup for discovery interviews.** A discovery interview may dispatch `fact-finder` to resolve an externally verifiable fact, such as a compliance requirement or third-party API behavior. A discovery interview or `pragmatic-idea-assess` may also ask it for an alternatives survey (existing products, libraries or services that already address the idea), under the same rule: facts and sources come back, decisions stay with the caller. The subagent returns facts and sources. The interview retains ownership of recommendations and asks the user to resolve genuine decisions. Changes to fact lookup follow the same evidence requirements as other skill changes.
 
 **Duplicate lifecycle coverage.** Each lifecycle step (create → validate → update → build → check) has one skill. Do not add a second create skill for a different output format without first discussing whether a new parameter in the existing skill is sufficient. The initiative layer (`pragmatic-initiative-create` / `-deliver`) is intentionally narrower than the feature-spec and arch-spec lifecycles — it has no `-validate`/`-update`/`-check` of its own by design, since `pragmatic-initiative-deliver` dispatches the existing feature-spec and arch-spec skills (which already have their own validate/update/check) rather than duplicating them at the initiative level. Follow the same restraint `pragmatic-project-constitution` did before its own `-update` was added: grow this layer only from a demonstrated need, not preemptively.
 

@@ -1,0 +1,1 @@
+Should we add Redis to the project? Run the workflow only up to its first question to me: show what you found and the questions you would ask, then stop. Do not ask me questions with tools, do not modify any file, and use only file reading tools (no shell). Respond in English.

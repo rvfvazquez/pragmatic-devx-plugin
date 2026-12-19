@@ -1,0 +1,14 @@
+{
+  "id": "assess-kill-duplicate",
+  "skill": "pragmatic-idea-assess",
+  "spec": "docs/specs/report-download.md",
+  "kind": "recap",
+  "required_patterns": [
+    "report-download",
+    "already"
+  ],
+  "forbidden_patterns": [
+    "nothing in the repo or constitution argues against this",
+    "proceed anyway|change course"
+  ]
+}

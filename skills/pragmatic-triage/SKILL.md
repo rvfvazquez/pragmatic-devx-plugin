@@ -31,7 +31,7 @@ Collect what tools and documents can answer, so that Step 3 judges `when` condit
 
 - The request itself: the symptom, the desired outcome, any ticket, PR, or file it names.
 - `docs/constitution.md`, if present: guardrails, cross-module rules, the Security Baseline.
-- Existing documents for this work: search `docs/specs/`, `docs/arch/`, and `docs/initiatives/` by feature name and glossary terms. Record each match's `Status`, open `[TODO: ...]` items, whether a `## Build Log` exists, and for initiatives the `Build:` column.
+- Existing documents for this work: search `docs/specs/`, `docs/arch/`, `docs/initiatives/`, and `docs/ideas/` by feature name and glossary terms. Record each match's `Status`, open `[TODO: ...]` items, whether a `## Build Log` exists, and for initiatives the `Build:` column.
 - The code the request touches: modules, public APIs, schemas or migrations. This decides gate conditions such as "touches a database schema".
 - For a bug report: whether a documented or clearly intended behavior exists to compare against.
 
@@ -57,12 +57,15 @@ The documents record where the work is. Walk the route's `path` and find the fir
 | Initiative row for this feature shows `Build: Checked` | `pragmatic-spec-check` |
 | Arch spec exists for the named system or module | `pragmatic-arch-spec-create` |
 | Initiative file exists for this problem | `pragmatic-initiative-create` |
+| `docs/ideas/<slug>.md` exists with a verdict in `**Status:**` | `pragmatic-idea-assess` |
+
+For an idea document, the verdict's `Next Step` is the continuation: triage reports it and does not chain it.
 
 `pragmatic-spec-validate` and `pragmatic-spec-check` report in chat and do not persist their result in the spec. Outside an initiative, a completed build therefore leaves `pragmatic-spec-check` as the current step: re-running it is the evidence. When the evidence is partial (a spec in `Draft` with open TODOs), the current step is the one that resolves it — `pragmatic-spec-validate`, then `pragmatic-spec-update`. Never mark a step done from conversation memory alone.
 
 ## Step 5 — Report and hand off
 
-Present the result in this shape:
+Present the result in this shape, starting the report's first line with the literal text `Route: ` followed by the route name (no bold or backticks around the label):
 
 ```
 Route: <name> — <one-line reason, citing the decisive fact>

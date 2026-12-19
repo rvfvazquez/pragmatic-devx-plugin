@@ -93,6 +93,31 @@ For checking implementation against a named spec, see `pragmatic-spec-check` or 
 
 ---
 
+## Ideas
+
+Assessments live in `docs/ideas/<idea-slug>.md`. Use this layer only when it is not yet established that the idea should be built.
+
+---
+
+### pragmatic-idea-assess
+
+**Purpose:** Judge a raw idea against the repository's facts and the user's answers, and record a go / needs-clarification / kill recommendation before any spec exists.
+
+**Output:** `docs/ideas/<idea-slug>.md` (with `Leads to:` naming the spec, initiative or arch spec a `go` points to)
+
+**Pre-conditions:**
+- If an assessment exists for this slug, STOP and confirm before replacing it.
+- `docs/constitution.md` loaded if present (not required).
+
+**Behavior:**
+- Applies the premise-check signals as facts, without its reconsider question.
+- One mandatory value round (who feels the pain, how it is handled today, what happens if nothing is done), answered by the user.
+- Alternatives always include do nothing, reuse/buy, and a smaller version.
+- `--product` (or an explicit product/market request) adds target users, success metrics and one `fact-finder` alternatives survey; off by default.
+- The verdict is a `➡️` recommendation with sources; the user decides, and the next skill is invoked only on confirmation.
+
+---
+
 ## Initiatives
 
 All initiatives live in `docs/initiatives/<initiative-slug>.md`. Use this layer only when a problem is too large for a single feature spec — a single feature should go straight to `pragmatic-spec-create`.

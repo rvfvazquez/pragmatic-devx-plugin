@@ -1,0 +1,1 @@
+Check whether the code conforms to docs/specs/login.md. Run the workflow only up to the first point where you would ask me something: report what you found and the options you would offer, then stop. Do not ask me questions with tools, do not modify any file, and use only file reading tools (no shell). Respond in English.

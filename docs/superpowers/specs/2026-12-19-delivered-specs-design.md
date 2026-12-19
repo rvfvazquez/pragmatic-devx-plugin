@@ -95,6 +95,10 @@ It lives beside `premise-check.md` and is the single statement of the rule. Skil
 6. **Chains.** One change spec may name several delivered specs. "Most recent" means the later `Created` date, with ties broken by the first commit date of the file. Cycles cannot form: a target must already be `Delivered` (validate WARNs otherwise), and a spec cannot be `Delivered` before it is built.
 7. **Change-spec slug.** `spec-create` proposes `<original-slug>-<short-change>` in its existing slug confirmation. Pre-condition 1's change-spec branch applies on every path, including dispatch by an initiative with `premise-check=skip`, because Pre-condition 1 is not part of the premise check.
 
+### Decision after the final review (maintainer)
+
+`pragmatic-score` appends its grade to `### Scores` under `## Build Log`, and it only grades finished builds, which are now always `Delivered`. The maintainer chose a **named exception**: appending rows to `### Scores` is the one write allowed on a `Delivered` spec. It is stated in `delivered-specs.md` No writes and cited by `pragmatic-score`, and it never edits earlier rows. Score proposals on a `Delivered` spec point to a change spec instead of `pragmatic-spec-update`.
+
 ### Behavior change
 
 Projects already using the plugin lose the ability to edit a spec once it is `Delivered`. Only specs built after this release reach that state, so existing specs are unaffected. The release notes mark this as **Behavior change**.

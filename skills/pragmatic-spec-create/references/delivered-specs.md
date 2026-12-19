@@ -10,13 +10,13 @@ This applies to feature specs in `docs/specs/` only. The constitution, arch spec
 
 ## Who writes it
 
-- `pragmatic-spec-build` writes `- **Status**: Delivered` when its own in-build `pragmatic-spec-check` returns PASS, whether on the first run or as the Convergence Loop's converged exit. This includes Light Path specs. The status goes into the same commit as the final Build Log update, so the code and the status reach the main branch together.
+- `pragmatic-spec-build` writes `- **Status**: Delivered` when its own in-build `pragmatic-spec-check` returns PASS, whether on the first run or as the Convergence Loop's converged exit. This includes Light Path specs. The status is committed with any pending Build Log change, or alone, so the code and the status reach the main branch together.
 - `pragmatic-reverse-engineer` writes it on a feature spec whose Provenance shows zero items still open, because that spec describes code that already exists.
 - No other skill writes it. A standalone `pragmatic-spec-check` stays read-only.
 
 ## No writes
 
-No skill edits a `Delivered` spec: not its sections, not its status, not a back-link. A request to change one is answered with a change spec. A check finding on a `Delivered` spec recommends a change spec or a `[code]` fix, never `pragmatic-spec-update`.
+No skill edits a `Delivered` spec: not its sections, not its status, not a back-link. The one named exception: `pragmatic-score` may append rows to the `### Scores` table under `## Build Log`, because a grade is evidence about the recorded build, not a change to what the spec says. It never edits earlier rows or anything else. A request to change a `Delivered` spec is answered with a change spec. A check finding on a `Delivered` spec recommends a change spec or a `[code]` fix, never `pragmatic-spec-update`.
 
 ## Change spec
 

@@ -42,6 +42,8 @@ pragmatic-spec-create  →  pragmatic-spec-validate  →  pragmatic-spec-update
 | `pragmatic-spec-check` | Implementation exists — verify it matches the spec |
 | `pragmatic-score` | A build is done — grade it against a rubric from the recorded evidence and log the grade |
 
+**Delivered specs are records.** When the check run by `pragmatic-spec-build` returns PASS, the spec becomes `Status: Delivered` and is never edited again. A later change to that feature is a new **change spec** created with `pragmatic-spec-create`, carrying `- **Changes**: <slug>`. To learn a feature's current behavior, read the code together with the chain of change specs. The rules are in `skills/pragmatic-spec-create/references/delivered-specs.md`.
+
 ## Architecture Spec Lifecycle
 
 ```

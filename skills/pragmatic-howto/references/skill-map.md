@@ -233,7 +233,7 @@ Changelog is not part of the initial document — it is appended later by `pragm
 - Bumps version (patch for corrections, minor for new requirements).
 - Appends changelog entry with date, change description, and author.
 
-**Guard:** If spec is in `Approved` status and the change affects acceptance criteria, confirm with the user before proceeding.
+**Guard:** If spec is in `Approved` status and the change affects acceptance criteria, confirm with the user before proceeding. A `Delivered` spec is never updated: the skill refuses and offers a change spec (`pragmatic-spec-create`, `- **Changes**: <slug>`).
 
 ---
 
@@ -242,7 +242,8 @@ Changelog is not part of the initial document — it is appended later by `pragm
 **Purpose:** Translate an approved spec into a working implementation, guided by spec decisions, architecture constraints, and project rules.
 
 **Pre-conditions:**
-- Spec exists with `Status: Review` or `Status: Approved`.
+- Spec exists with `Status: Review` or `Status: Approved`. A `Delivered` spec has nothing left to build; the skill stops and offers a change spec.
+- On the check's PASS, the skill sets the spec to `Status: Delivered`.
 - No open `[TODO: ...]` items in technology decisions or acceptance criteria.
 - Architecture specs loaded from `docs/arch/` if they exist.
 - Constitution loaded from `docs/constitution.md` if it exists.

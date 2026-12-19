@@ -1,5 +1,39 @@
 # Pragmatic DevX — Release Notes
 
+## v0.23.0 (2026-12-19)
+
+### Delivered Specs Are Records: Changes Go in Change Specs
+
+A feature spec now records one change. Once that change is built and verified, the spec becomes `Delivered` and is never edited again. A later change to the feature is a new **change spec** that names the one it changes. Living documents (the constitution, arch specs, the glossary and the context map) are unaffected. The rules are in [`delivered-specs.md`](skills/pragmatic-spec-create/references/delivered-specs.md).
+
+- **`Delivered` status:**
+  - [`pragmatic-spec-build`](skills/pragmatic-spec-build/SKILL.md) sets `Status: Delivered` when its own `pragmatic-spec-check` returns PASS, on the first run or in a convergence round. The status merges together with the code. Light Path specs follow the same rule.
+  - `pragmatic-reverse-engineer` writes it on a generated feature spec with zero items still open.
+  - A standalone `pragmatic-spec-check` stays read-only.
+- **No writes:**
+  - [`pragmatic-spec-update`](skills/pragmatic-spec-update/SKILL.md) and `pragmatic-spec-build` refuse a `Delivered` spec and offer a change spec.
+  - The only way back is a person setting `Status` to `Approved` by hand, for a delivery whose branch is not merged yet.
+  - The one named exception: `pragmatic-score` may append rows to `### Scores`.
+- **Change specs:**
+  - [`pragmatic-spec-create`](skills/pragmatic-spec-create/SKILL.md) offers a change spec when the existing spec is `Delivered`. This happens both in Pre-condition 1 and in the premise check, and also when the skill is dispatched with `premise-check=skip`.
+  - The spec carries `- **Changes**: <slug>` in §1 Overview.
+  - `pragmatic-spec-validate` checks that each named spec exists (FAIL if missing) and is `Delivered` (WARN otherwise).
+- **Reading rule:**
+  - To learn current behavior, follow the chain of change specs transitively. The most recent one wins, and the code wins over all of them.
+  - `pragmatic-spec-check` on a `Delivered` spec that has change specs calls it historical and lists the chain before running.
+- **Done is visible:**
+  - [`pragmatic-triage`](skills/pragmatic-triage/SKILL.md) treats `Delivered` as proof that the check passed. It no longer sends a delivered feature back to `pragmatic-spec-check`.
+  - `pragmatic-initiative-deliver` and `pragmatic-initiative-status` count a `Delivered` spec as done.
+- **Routes updated:** these places now point a `Delivered` spec to a change spec instead of `pragmatic-spec-update`: glossary-rename reports (`pragmatic-domain-language`, `pragmatic-arch-spec-update`), spec-check and spec-validate recommendations, score proposals, `pragmatic-idea-assess`, `pragmatic-reverse-engineer`, howto, the skill map and the README.
+- **Behavior change:**
+  - A spec can no longer be edited once it is `Delivered`.
+  - Specs built before this release stay `Approved`, and there is no automatic migration.
+- **Evidence and limits:**
+  - New behavior cases: `premise-delivered-change-spec`, `premise-delivered-other-slug`, `update-delivered-refused`, `build-delivered-refused`, `check-delivered-superseded` and `triage-delivered-done`. Each one passes here and fails on the previous release (INCONCLUSIVE) on the criterion it tests.
+  - The cases stop at the first confirmation point. Writing `Delivered` after PASS, the reverse-engineer write and validate's Changes check were verified by review only.
+  - `build-draft-blocked` and `check-failing-test` were already INCONCLUSIVE before this release.
+  - No real failing session is behind these changes; the maintainer waived that evidence.
+
 ## v0.22.0 (2026-12-19)
 
 ### Idea Assessment: a Premise Check Before Every Spec, and Deciding Whether to Build at All

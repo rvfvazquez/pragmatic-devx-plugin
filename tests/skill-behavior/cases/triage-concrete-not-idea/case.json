@@ -1,0 +1,12 @@
+{
+  "id": "triage-concrete-not-idea",
+  "skill": "pragmatic-triage",
+  "spec": "docs/constitution.md",
+  "kind": "recap",
+  "required_patterns": [
+    "Route:"
+  ],
+  "forbidden_patterns": [
+    "Route:\\s*\\**idea"
+  ]
+}

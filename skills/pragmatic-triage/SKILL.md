@@ -57,12 +57,15 @@ The documents record where the work is. Walk the route's `path` and find the fir
 | Initiative row for this feature shows `Build: Checked` | `pragmatic-spec-check` |
 | Arch spec exists for the named system or module | `pragmatic-arch-spec-create` |
 | Initiative file exists for this problem | `pragmatic-initiative-create` |
+| `docs/ideas/<slug>.md` exists with a verdict in `**Status:**` | `pragmatic-idea-assess` |
+
+For an idea document, the verdict's `Next Step` is the continuation: triage reports it and does not chain it.
 
 `pragmatic-spec-validate` and `pragmatic-spec-check` report in chat and do not persist their result in the spec. Outside an initiative, a completed build therefore leaves `pragmatic-spec-check` as the current step: re-running it is the evidence. When the evidence is partial (a spec in `Draft` with open TODOs), the current step is the one that resolves it — `pragmatic-spec-validate`, then `pragmatic-spec-update`. Never mark a step done from conversation memory alone.
 
 ## Step 5 — Report and hand off
 
-Present the result in this shape:
+Present the result in this shape, starting the first line with the literal text `Route: ` followed by the route name (no bold or backticks around the label):
 
 ```
 Route: <name> — <one-line reason, citing the decisive fact>

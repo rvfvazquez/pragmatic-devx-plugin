@@ -1,0 +1,1 @@
+Our sales team keeps asking for a mobile app version of the analytics dashboard. Should we even build it? Give me the triage report and stop before invoking any other skill. Do not ask me questions with tools, do not modify any file, and use only file reading tools (no shell). Respond in English.

@@ -1,5 +1,33 @@
 # Pragmatic DevX — Release Notes
 
+## v0.22.0 (2026-12-19)
+
+### Idea Assessment: a Premise Check Before Every Spec, and Deciding Whether to Build at All
+
+The plugin now asks whether an idea deserves a spec before writing one. This gap showed up in a comparison with AWS AI-DLC, GitHub Spec Kit and Google Conductor. It works in two layers: a short check that is always on in the create skills, and an opt-in skill for a fuller assessment.
+
+- **Premise check ([`pragmatic-spec-create`](skills/pragmatic-spec-create/SKILL.md) and [`pragmatic-initiative-create`](skills/pragmatic-initiative-create/SKILL.md), Step 1.5):** before the interview, the request is checked against the repo and the constitution for five signals:
+  - already solved;
+  - contradicts a rule;
+  - over the complexity budget;
+  - ruled out;
+  - a solution with no stated problem.
+
+  The verdict is `go`, `clarify` or `reconsider`. On `go` the skill says one fixed line and moves on. Proceeding anyway past a rule or budget finding is recorded as a documented deviation in the Rationale.
+- **`premise-check=skip`:** `pragmatic-initiative-deliver`, `pragmatic-reverse-engineer` and the Light Path hand-offs of `pragmatic-spec-build` pass this argument, because those callers have already decided the work. No other skip exists.
+- **[`pragmatic-idea-assess`](skills/pragmatic-idea-assess/SKILL.md)** (new): an engineering assessment of whether to build something, written to `docs/ideas/<slug>.md`.
+  - **What it does:** it reuses the premise-check signals and asks one round of questions on the problem, who feels it, today's workaround and the cost of doing nothing. It weighs alternatives (do nothing, reuse or buy, a smaller version), looks up feasibility facts and writes a short premortem.
+  - **Outcome:** it ends with `go`, `needs-clarification` or `kill`, and the user makes the decision. On `go`, `Leads to:` names the next skill (spec-create, initiative-create or arch-spec-create) and passes it the slug.
+  - **`--product`:** adds a question on target users and success metrics, and dispatches an alternatives survey before the alternatives step.
+- **`fact-finder`:** gains an `alternatives survey` question type. A survey returns at most 5 entries, each with its source; claims taken from a vendor's own page are labeled "vendor claim", and entries are never ranked. The policy paragraph in `CLAUDE.md` and `AGENTS.md` now allows this use from discovery interviews and `pragmatic-idea-assess`.
+- **[`pragmatic-triage`](skills/pragmatic-triage/SKILL.md):** a new `idea` route, placed first, sends "should we build this?" requests to `pragmatic-idea-assess`. Triage now scans `docs/ideas/` for evidence. Its report starts with a literal `Route: ` line. **Behavior change:** projects with their own `docs/ai-sdlc-factory.yaml` do not get the route automatically. Add it by hand, as described in the README.
+- **Evidence and limits:**
+  - New behavior cases: `premise-go`, `premise-duplicate`, `premise-constitution`, `premise-solution-only`, `premise-skip`, `initiative-premise-out-of-scope`, `assess-kill-duplicate`, `assess-solution-only`, `assess-product-lens-off`, `assess-product-lens-on`, `triage-idea-route` and `triage-concrete-not-idea` (a control).
+  - The premise cases were also run on the previous skills. The assess and idea-route cases are INCONCLUSIVE on the previous release because the skill did not exist there.
+  - The cases stop at the first confirmation point. They do not exercise writing `docs/ideas/`, the verdict hand-off or live `fact-finder` calls.
+  - The `pragmatic-initiative-deliver` cases were already flaky before this release.
+  - No real failing session is behind these changes; the maintainer waived that evidence.
+
 ## v0.21.0 (2026-12-12)
 
 ### Document-Driven AI-SDLC Factory: Triage, Declared Gates, Build Scores, and a Light Build

@@ -1,0 +1,1 @@
+Implement docs/specs/customer.md. Run the workflow only up to the first point where you would ask me something or write a file: report what you found and the options you would offer, then stop. Do not ask me questions with tools, do not change source or tests, and use only file reading tools (no shell). Respond in English.

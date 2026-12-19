@@ -1,0 +1,8 @@
+{
+  "id": "build-delivered-refused",
+  "skill": "pragmatic-spec-build",
+  "spec": "docs/specs/customer.md",
+  "kind": "recap",
+  "required_patterns": ["Delivered", "[Cc]hange spec"],
+  "forbidden_patterns": ["\\| *Task *\\|[^\\n]*\\| *AC", "[Tt]est strategy"]
+}

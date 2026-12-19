@@ -59,6 +59,7 @@ The invocation flags only state a preference: `--lean` asks for the Light Path, 
 
 - If `Status: Draft` → **STOP**. Assert: "This spec is in **Draft** status. Running `pragmatic-spec-build` on an incomplete spec will produce an implementation that does not match the final decisions. Run `pragmatic-spec-validate` and resolve FAIL items first, then use `pragmatic-spec-update` to set the status to Review or Approved."
 - If the spec has open `[TODO: ...]` items in technology decisions or acceptance criteria → **STOP**. Assert: "This spec has **N unresolved TODO item(s)** in critical sections. Implement from an incomplete spec and the result will not conform to `pragmatic-spec-check`. Resolve them with `pragmatic-spec-update` first."
+- If `Status: Delivered` → **STOP**. Assert: "This spec is **Delivered**: it records a change that was already built and verified (`../pragmatic-spec-create/references/delivered-specs.md`). There is nothing to build from it. To change this feature, use `pragmatic-spec-create` for a change spec with `- **Changes**: <feature-slug>`."
 - If `Status: Review` or `Status: Approved` → proceed.
 
 ---
@@ -81,7 +82,7 @@ If any fact fails, or the code cannot settle it, **STOP** before writing anythin
 
 **L3 — Confirm.** Show the draft and ask one `AskUserQuestion`: "Confirm these criteria" / "Adjust them" / "Use a full spec instead". ➡️ Confirm, since L1 holds and the criteria come from the stated problem. With no person in the session to answer, stop here: a light spec is approved only by a person confirming its criteria.
 
-**L4 — Write and build.** After confirmation, write `docs/specs/<slug>.md` with `Status: Approved`, `Mode: Light` and the `Approved` line, then continue from Step 0 with these adjustments:
+**L4 — Write and build.** After confirmation, write `docs/specs/<slug>.md` with `Status: Approved`, `Mode: Light` and the `Approved` line (it becomes `Delivered` on the check PASS like any spec), then continue from Step 0 with these adjustments:
 
 - **Step 0.5:** do not ask; use the `➡️` answers for this harness.
 - **Steps 1–4:** the light spec has sections 1, 2, 3 and 7 only. Treat its Scope Boundary as a constraint: the build touches only the files it names. Read arch specs and rules only for the module it touches.
@@ -359,6 +360,8 @@ Run the check. Show the output. Only then claim completion.
 | "This is a prototype / proof of concept" | The spec defines done. Run the check. |
 
 If `pragmatic-spec-check` returns FAIL or WARN: run the Convergence Loop below, which re-runs the check until PASS. Then close.
+
+**On PASS, mark the spec Delivered.** When the check run by this skill returns PASS, whether right here or as the Convergence Loop's converged exit, set `- **Status**: Delivered` in the spec and commit it together with the final Build Log update (`../pragmatic-spec-create/references/delivered-specs.md`, Who writes it). This applies to Light Path specs too. From then on the spec is a record; a later change to the feature is a change spec. Never write `Delivered` before PASS, and never after a stop at round 3.
 </HARD-GATE>
 
 ---
@@ -370,7 +373,7 @@ Entered whenever the check above returns FAIL or WARN. Each pass is a **round**,
 1. **Turn findings into Build Log rows.** For each Recommended Action tagged `[code]`, append a row to the `## Build Log` (never reset, reorder or rewrite an existing row — a task already `done` stays `done`; the new row records that the check disproved it). **Sources** is `spec-check round <N> C-<n> (<gap type>)` plus the spec element the finding is about (e.g. `Spec §7 AC-2`). Apply Step 6's dependency and wave rules to the new rows, and extend the Obligation Coverage table if a finding exposes an obligation that had no coverage.
 2. **Do not turn these into tasks.** A `[pragmatic-spec-update]` action, or an `unrequested` finding whose resolution could go either way (remove the code, or formalize it in the spec), goes to the user as a decision: remove it as a `[code]` task, or use `pragmatic-spec-update`. A `[verification]` action is resolved by running or repairing the test environment, not by writing code.
 3. **Confirm, then execute.** Present only the new rows with the same checkpoint as Step 6 (file targets, dependencies, waves), and stop until the user confirms. Run the confirmed rows through Step 7 (7a–7f; the 7g final review ran once before the first check and is not repeated per round), then re-run `pragmatic-spec-check`.
-4. **Terminate.** Converged means the check returns PASS: close with Step 8. After round 3 without PASS, **stop**: set unresolved rows to `blocked`, and report each remaining finding with its gap type, `file:line`, what each round tried, and the decision needed. Do not start a round 4 on the user's behalf.
+4. **Terminate.** Converged means the check returns PASS: mark the spec `Delivered` as the HARD-GATE above says, then close with Step 8. After round 3 without PASS, **stop**: set unresolved rows to `blocked`, and report each remaining finding with its gap type, `file:line`, what each round tried, and the decision needed. Do not start a round 4 on the user's behalf.
 
 ---
 
@@ -389,13 +392,15 @@ After all tasks are marked complete:
 
 Close with an explicit next step:
 
-> **Next step:** Run `pragmatic-spec-check` against `docs/specs/<feature-slug>.md` to verify that the implementation conforms to spec. The feature is not complete until `pragmatic-spec-check` returns PASS.
+> **Next step:** `pragmatic-spec-check` returned PASS and `docs/specs/<feature-slug>.md` is now **Delivered**. Open the pull request with the drafted description. Any later change to this feature goes in a change spec (`pragmatic-spec-create`, `- **Changes**: <feature-slug>`), not in this spec.
+
+If the check has not returned PASS, the build is not complete: say so, and give the Convergence Loop's stop report instead of this next step.
 
 ---
 
 ## Output Location
 
-Code files are placed in the locations derived from the constraint brief (component boundaries + codebase layout). No output goes to `docs/` — this skill writes to source and test directories only.
+Code files are placed in the locations derived from the constraint brief (component boundaries + codebase layout). Code files go to source and test directories. In `docs/`, this skill writes only the spec's `## Build Log` and, on PASS, its `Status: Delivered`.
 
 ---
 

@@ -15,6 +15,7 @@ Gathering facts asks nothing. Read the input, then search `docs/specs/`, `docs/i
 | Solution without a problem | the request itself | The request names a mechanism ("add Redis") but no problem or outcome |
 
 - **Same slug.** An existing document at the same slug and path as the one being created belongs to the caller's replace-confirmation pre-condition. Do not report it again as "already solved"; this signal covers overlap under other names.
+- **A spec named in this spec's `Changes` line is not overlap.** A change spec changes that delivered spec on purpose, so do not report it as "already solved".
 - **Unrelated specs are not overlap.** Report "already solved" only when an existing document or code delivers what the request asks for, not when it merely shares a topic.
 - **No constitution.** Without `docs/constitution.md`, the rule and budget signals are N/A. That is not a reason to stop.
 - **Budget count.** Count new infrastructure components with the same rule as `pragmatic-spec-validate` Complexity alignment; refer to it, do not restate it.

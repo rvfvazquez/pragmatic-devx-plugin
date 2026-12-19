@@ -31,7 +31,7 @@ Collect what tools and documents can answer, so that Step 3 judges `when` condit
 
 - The request itself: the symptom, the desired outcome, any ticket, PR, or file it names.
 - `docs/constitution.md`, if present: guardrails, cross-module rules, the Security Baseline.
-- Existing documents for this work: search `docs/specs/`, `docs/arch/`, and `docs/initiatives/` by feature name and glossary terms. Record each match's `Status`, open `[TODO: ...]` items, whether a `## Build Log` exists, and for initiatives the `Build:` column.
+- Existing documents for this work: search `docs/specs/`, `docs/arch/`, `docs/initiatives/`, and `docs/ideas/` by feature name and glossary terms. Record each match's `Status`, open `[TODO: ...]` items, whether a `## Build Log` exists, and for initiatives the `Build:` column.
 - The code the request touches: modules, public APIs, schemas or migrations. This decides gate conditions such as "touches a database schema".
 - For a bug report: whether a documented or clearly intended behavior exists to compare against.
 

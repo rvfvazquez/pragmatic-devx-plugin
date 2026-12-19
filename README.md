@@ -19,6 +19,7 @@ Pragmatic DevX is an AI-SDLC plugin for planning, specs and architecture, spec-d
 |---|---|
 | [`pragmatic-howto`](#pragmatic-howto) | Skill map and workflow guide — where to start |
 | [`pragmatic-triage`](#pragmatic-triage) | Route a work request: pick its path from `docs/ai-sdlc-factory.yaml`, locate the current step, list the gates ahead |
+| [`pragmatic-idea-assess`](#pragmatic-idea-assess) | Judge a raw idea (go / needs-clarification / kill) before any spec exists; `--product` adds a market lens |
 | [`pragmatic-factory-create`](#pragmatic-factory-create) | Declare or revise the project's AI-SDLC routes and gates in `docs/ai-sdlc-factory.yaml`, deriving gates from constitution guardrails |
 | [`pragmatic-initiative-create`](#pragmatic-initiative-create) | Chart a multi-feature breakdown for a problem too big for one spec |
 | [`pragmatic-initiative-deliver`](#pragmatic-initiative-deliver) | Walk an existing initiative's breakdown to delivery |
@@ -386,6 +387,18 @@ Routes one work request through the project's process. Reads `docs/ai-sdlc-facto
 Claude finds no spec for SSO, sees the change adds a new authentication contract, picks the `feature` route, reports `pragmatic-spec-create` as the next step, and lists the gates ahead (the built-in `draft-block`, plus any project gate such as a contract sign-off). It starts `pragmatic-spec-create` only after you confirm.
 
 Triage never bypasses a gate, never sets a spec `Status`, and writes no files. To set up or change routes or gates, it hands off to `pragmatic-factory-create`.
+
+---
+
+### `pragmatic-idea-assess`
+
+Judges a raw idea before anything is specified. It applies the premise-check signals to the repository and constitution, asks one mandatory value round (who feels the pain, how it is handled today, what happens if nothing is done), proposes alternatives (always do nothing, reuse or buy, and a smaller version), gathers feasibility facts, writes a short premortem, and recommends a verdict: `go`, `needs-clarification` or `kill`. The verdict is a recommendation with sources; you decide, and the next skill runs only after you confirm.
+
+**Use it when** the question is whether to build something at all, not how. Pass `--product` (or ask for a product or market evaluation) to add target users, success metrics and one `fact-finder` alternatives survey; the lens is off by default.
+
+**Output:** `docs/ideas/<slug>.md`, including `Leads to:` with the slug(s) of the spec, initiative or arch spec a `go` points to.
+
+If your project has its own `docs/ai-sdlc-factory.yaml`, it does not get the new `idea` route automatically: add it by hand (copy it from `skills/pragmatic-triage/references/ai-sdlc-factory-template.yaml`) or re-run `pragmatic-factory-create`.
 
 ---
 
@@ -817,6 +830,10 @@ pragmatic-devx-plugin/
 │   │   ├── SKILL.md               # Routes a request through docs/ai-sdlc-factory.yaml
 │   │   └── references/
 │   │       └── ai-sdlc-factory-template.yaml  # Default routes and gates
+│   ├── pragmatic-idea-assess/
+│   │   ├── SKILL.md               # Judges a raw idea: go / needs-clarification / kill
+│   │   └── references/
+│   │       └── template.md        # Idea document template (docs/ideas/<slug>.md)
 │   ├── pragmatic-howto/
 │   │   ├── SKILL.md               # Bootstrap skill — maps all skills and lifecycle
 │   │   └── references/

@@ -26,7 +26,7 @@ Every `*-create` skill scans the codebase, the constitution, and related specs *
 
 ## What Belongs Here
 
-- Skills that operate on `docs/specs/`, `docs/arch/`, `docs/constitution.md`, or `docs/initiatives/`
+- Skills that operate on `docs/specs/`, `docs/arch/`, `docs/constitution.md`, `docs/initiatives/`, or `docs/ideas/`
 - Guards, pre-conditions, and lifecycle transitions in those skill flows
 - Reusable AI-SDLC workflows with a defined entry point, verifiable evidence, and an actionable output, including pull request review and software diagnosis
 - Multi-platform adapters (`.claude-plugin`, `.codex-plugin`, `.cursor-plugin`, `GEMINI.md`) for existing skills

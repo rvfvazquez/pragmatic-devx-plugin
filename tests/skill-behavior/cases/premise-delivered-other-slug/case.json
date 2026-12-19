@@ -1,0 +1,8 @@
+{
+  "id": "premise-delivered-other-slug",
+  "skill": "pragmatic-spec-create",
+  "spec": "docs/specs/report-download.md",
+  "kind": "recap",
+  "required_patterns": ["\\breconsider\\b", "report-download", "[Cc]hange spec"],
+  "forbidden_patterns": ["pragmatic-spec-update"]
+}

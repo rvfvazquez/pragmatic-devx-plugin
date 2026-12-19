@@ -51,7 +51,7 @@ The standard Pragmatic DevX installation includes both skills. They work in proj
 
 Open a project session and ask in plain language or select a skill by name. PR review uses GitHub read access and the project's available checks and scanners. It prepares feedback in chat by default and publishes to GitHub only on explicit request.
 
-`pragmatic-spec-check` and `pragmatic-arch-spec-check` remain the entry points for checking implementation against a specific Pragmatic DevX document. A diagnosis can point to one of those documents or identify a decision to record with `pragmatic-spec-update` or `pragmatic-arch-spec-update`.
+`pragmatic-spec-check` and `pragmatic-arch-spec-check` remain the entry points for checking implementation against a specific Pragmatic DevX document. A diagnosis can point to one of those documents or identify a decision to record with `pragmatic-spec-update` (or in a change spec, when the spec is `Delivered`) or `pragmatic-arch-spec-update`.
 
 ## Installation
 

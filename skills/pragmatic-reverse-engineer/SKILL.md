@@ -31,7 +31,8 @@ code rather than describing what they want built.
 - The user wants to design a system's architecture before or during
   building it → use `pragmatic-arch-spec-create`
 - A spec or arch spec already exists for this target → use
-  `pragmatic-spec-update` / `pragmatic-arch-spec-update` to revise it, or
+  `pragmatic-spec-update` / `pragmatic-arch-spec-update` to revise it (for a
+  `Delivered` feature spec, a change spec via `pragmatic-spec-create`), or
   `pragmatic-spec-check` / `pragmatic-arch-spec-check` to verify it still
   matches the code
 

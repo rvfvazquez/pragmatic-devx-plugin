@@ -192,6 +192,7 @@ Produce the report in this format:
 - Overall Status is FAIL if any check is FAIL; WARN if any check is WARN and none are FAIL; PASS if all checks are PASS or N/A
 - If all checks pass: summarize the spec's strengths instead of listing recommended actions
 - If FAILs or actionable WARNs are present: end the report with an explicit recommendation to use `pragmatic-spec-update` to address them
+- **If the spec is `Delivered`:** every recommendation below that names `pragmatic-spec-update` becomes a change spec via `pragmatic-spec-create` (`- **Changes**: <slug>`), because a delivered spec is not edited (`../pragmatic-spec-create/references/delivered-specs.md`). Do not tell the user to build it; it is already built.
 - **After a FAIL report:** assert explicitly — "**Do not use this spec as an implementation reference** and do not share it with the team until FAIL items are resolved. Use `pragmatic-spec-update` to address them before starting implementation."
 - **After a WARN report:** close with: "Spec can proceed to implementation. Consider resolving WARN items with `pragmatic-spec-update` before building. When ready, run `pragmatic-spec-build` against this spec."
 - **If a Single feature focus WARN is present:** add: "Consider splitting this spec at `[boundary]` into separate specs — one per subsystem. A scoped spec produces a more precise `pragmatic-spec-check` report."

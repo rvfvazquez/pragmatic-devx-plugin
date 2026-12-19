@@ -57,9 +57,9 @@ Before reading anything else, locate the spec and check its `Status` field. If n
 
 The invocation flags only state a preference: `--lean` asks for the Light Path, and the L1 facts still decide; `--full` skips it, so a change with no spec goes to `pragmatic-spec-create`. With a spec present, both are ignored.
 
+- If `Status: Delivered` → **STOP**. Assert: "This spec is **Delivered**: it records a change that was already built and verified (`../pragmatic-spec-create/references/delivered-specs.md`). There is nothing to build from it. To change this feature, use `pragmatic-spec-create` for a change spec with `- **Changes**: <feature-slug>`."
 - If `Status: Draft` → **STOP**. Assert: "This spec is in **Draft** status. Running `pragmatic-spec-build` on an incomplete spec will produce an implementation that does not match the final decisions. Run `pragmatic-spec-validate` and resolve FAIL items first, then use `pragmatic-spec-update` to set the status to Review or Approved."
 - If the spec has open `[TODO: ...]` items in technology decisions or acceptance criteria → **STOP**. Assert: "This spec has **N unresolved TODO item(s)** in critical sections. Implement from an incomplete spec and the result will not conform to `pragmatic-spec-check`. Resolve them with `pragmatic-spec-update` first."
-- If `Status: Delivered` → **STOP**. Assert: "This spec is **Delivered**: it records a change that was already built and verified (`../pragmatic-spec-create/references/delivered-specs.md`). There is nothing to build from it. To change this feature, use `pragmatic-spec-create` for a change spec with `- **Changes**: <feature-slug>`."
 - If `Status: Review` or `Status: Approved` → proceed.
 
 ---

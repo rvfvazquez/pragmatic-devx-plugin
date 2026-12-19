@@ -196,7 +196,7 @@ All feature specs live in `docs/specs/<feature-slug>.md`.
 
 Changelog is not part of the initial document — it is appended later by `pragmatic-spec-update` on the first edit.
 
-**Guard:** If a spec already exists at the target path, STOP. Offer `pragmatic-spec-update` or `pragmatic-spec-validate` instead. Only replace if the user explicitly confirms.
+**Guard:** If a spec already exists at the target path, STOP. Offer `pragmatic-spec-update` or `pragmatic-spec-validate` instead; if that spec is `Delivered`, offer only a change spec (`- **Changes**: <slug>`). Only replace if the user explicitly confirms.
 
 ---
 
@@ -291,7 +291,7 @@ Assert the block and instruct the user to run `pragmatic-spec-validate` + `pragm
 - Reads the relevant implementation files.
 - Dimension 2 (Structural & Security-Control Adherence) verifies section 8 security controls exist in the code (ownership check, input validation, no hardcoded secret). A security-criterion FAIL is always `[code]` and blocks "done".
 - Reports each item individually with evidence (file path, line reference, or explanation of gap).
-- Recommended Actions are tagged `[code]` or `[pragmatic-spec-update]` depending on whether the fix belongs in the implementation or the spec.
+- Recommended Actions are tagged `[code]` or `[pragmatic-spec-update]` depending on whether the fix belongs in the implementation or the spec; on a `Delivered` spec, a spec-side fix is `[pragmatic-spec-create]` (a change spec).
 
 ---
 

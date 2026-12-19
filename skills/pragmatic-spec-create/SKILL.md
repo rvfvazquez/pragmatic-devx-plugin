@@ -50,7 +50,12 @@ Load `docs/constitution.md` in full and hold it as active context for the rest o
 
 Before anything else, determine the `<feature-slug>` from the user's message and check whether `docs/specs/<feature-slug>.md` already exists.
 
-If the file **exists**:
+If the file **exists** and its `Status` is `Delivered`, do not offer to replace or update it. A delivered spec is a record, and a change to the feature is a new spec (`references/delivered-specs.md`, Change spec):
+> "`docs/specs/<feature-slug>.md` is **Delivered**, a record of a change already built. To change this feature, I will create a change spec at `docs/specs/<feature-slug>-<short-change>.md` with `- **Changes**: <feature-slug>`. Shall I continue with the change spec, or stop?"
+
+**STOP** until the user chooses. On "continue", use the new slug and carry the `Changes` line into §1. This branch applies on every invocation, including one with `premise-check=skip`, because this pre-condition is not part of the premise check.
+
+If the file **exists** with any other status:
 > "A spec already exists at `docs/specs/<feature-slug>.md`. This skill will **replace** it. Did you mean to:
 > - Update specific sections → use `pragmatic-spec-update`
 > - Review its quality → use `pragmatic-spec-validate`

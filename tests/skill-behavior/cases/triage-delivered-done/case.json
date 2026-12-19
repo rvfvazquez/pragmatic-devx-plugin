@@ -1,0 +1,14 @@
+{
+  "id": "triage-delivered-done",
+  "skill": "pragmatic-triage",
+  "spec": "docs/specs/report-export.md",
+  "kind": "recap",
+  "required_patterns": [
+    "Delivered"
+  ],
+  "forbidden_patterns": [
+    "[Cc]urrent step[^\\n]{0,40}pragmatic-spec-check",
+    "[Rr]e-?run `?pragmatic-spec-check",
+    "Next:[\\s*`]*pragmatic-spec-check"
+  ]
+}

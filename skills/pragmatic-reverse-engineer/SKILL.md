@@ -31,7 +31,8 @@ code rather than describing what they want built.
 - The user wants to design a system's architecture before or during
   building it → use `pragmatic-arch-spec-create`
 - A spec or arch spec already exists for this target → use
-  `pragmatic-spec-update` / `pragmatic-arch-spec-update` to revise it, or
+  `pragmatic-spec-update` / `pragmatic-arch-spec-update` to revise it (for a
+  `Delivered` feature spec, a change spec via `pragmatic-spec-create`), or
   `pragmatic-spec-check` / `pragmatic-arch-spec-check` to verify it still
   matches the code
 
@@ -174,6 +175,13 @@ After the downstream skill finishes writing the document for one target:
    correction itself is detailed in the session report, not in this
    per-document count.
 
+   Then, for a **feature spec** whose Provenance shows 0 items still open,
+   set `- **Status**: Delivered`: it describes code that already exists, so
+   it is a record from the start
+   (`../pragmatic-spec-create/references/delivered-specs.md`). With any item
+   still open, leave its status as the downstream skill wrote it. Arch specs
+   are never marked this way.
+
 2. **Record the target's results** (target scanned, candidates not
    selected, confidence counts, any corrections the user made to an
    INFERRED item, and the domain vocabulary outcome — glossary terms
@@ -199,7 +207,10 @@ After the session report is written:
    per-target counts).
 4. List any candidates that were found but not selected, so the user knows
    what's still undocumented.
-5. List the domain vocabulary outcome: terms added to the glossary by the
+5. List which feature specs became `Delivered`. For the others, say that
+   they become `Delivered` once their TODOs are resolved and the person sets
+   the status.
+6. List the domain vocabulary outcome: terms added to the glossary by the
    downstream skills, and every pending rename or divergence left in the
    code (detailed in the report's Domain Vocabulary section).
 

@@ -51,7 +51,7 @@ The standard Pragmatic DevX installation includes both skills. They work in proj
 
 Open a project session and ask in plain language or select a skill by name. PR review uses GitHub read access and the project's available checks and scanners. It prepares feedback in chat by default and publishes to GitHub only on explicit request.
 
-`pragmatic-spec-check` and `pragmatic-arch-spec-check` remain the entry points for checking implementation against a specific Pragmatic DevX document. A diagnosis can point to one of those documents or identify a decision to record with `pragmatic-spec-update` or `pragmatic-arch-spec-update`.
+`pragmatic-spec-check` and `pragmatic-arch-spec-check` remain the entry points for checking implementation against a specific Pragmatic DevX document. A diagnosis can point to one of those documents or identify a decision to record with `pragmatic-spec-update` (or in a change spec, when the spec is `Delivered`) or `pragmatic-arch-spec-update`.
 
 ## Installation
 
@@ -450,6 +450,8 @@ Updates an existing specification with new requirements, corrections, or decisio
 
 Preserves existing content, increments the version, marks removed content as deprecated, and appends a changelog entry.
 
+It does not edit a `Delivered` spec. Once a spec's build passes `pragmatic-spec-check`, the spec is a record of that change. A later change to the feature is a new **change spec** from `pragmatic-spec-create`, with `- **Changes**: <slug>` in its Overview. If the delivering branch is not merged yet, a person may set `Status` back to `Approved` by hand. See [`delivered-specs.md`](skills/pragmatic-spec-create/references/delivered-specs.md).
+
 **Triggers when you say things like:**
 - "Update the auth spec — token expiry is now 24h instead of 1h"
 - "Add the rate limiting requirement to docs/specs/api-gateway.md"
@@ -656,7 +658,7 @@ Translates an approved technical specification into a working implementation —
 
 Before writing a single line of code, synthesizes all constraints: technology decisions from the spec, component boundaries and dependency rules from architecture docs, and naming conventions from project rules. Then implements each acceptance criterion as a tracked task, generating test stubs in Given/When/Then format alongside the implementation.
 
-The definition of done is explicit: `pragmatic-spec-check` returning PASS.
+The definition of done is explicit: `pragmatic-spec-check` returning PASS. On that PASS the skill sets the spec to `Status: Delivered`, in the same commit as the final Build Log, so the code and the status merge together. A `Delivered` spec is not built again.
 
 **Triggers when you say things like:**
 - "Implement the spec for the notifications module"

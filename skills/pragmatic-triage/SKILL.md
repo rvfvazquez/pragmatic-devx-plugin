@@ -54,6 +54,7 @@ The documents record where the work is. Walk the route's `path` and find the fir
 | Spec exists for this work | `pragmatic-spec-create` |
 | Spec `Status` is `Review` or `Approved` | `pragmatic-spec-validate` |
 | `## Build Log` with every task `done` | `pragmatic-spec-build` |
+| Spec `Status` is `Delivered` | `pragmatic-spec-check`, and every spec step before it (`pragmatic-spec-build` writes `Delivered` only on its check's PASS; see `../pragmatic-spec-create/references/delivered-specs.md`) |
 | Initiative row for this feature shows `Build: Checked` | `pragmatic-spec-check` |
 | Arch spec exists for the named system or module | `pragmatic-arch-spec-create` |
 | Initiative file exists for this problem | `pragmatic-initiative-create` |
@@ -61,7 +62,7 @@ The documents record where the work is. Walk the route's `path` and find the fir
 
 For an idea document, the verdict's `Next Step` is the continuation: triage reports it and does not chain it.
 
-`pragmatic-spec-validate` and `pragmatic-spec-check` report in chat and do not persist their result in the spec. Outside an initiative, a completed build therefore leaves `pragmatic-spec-check` as the current step: re-running it is the evidence. When the evidence is partial (a spec in `Draft` with open TODOs), the current step is the one that resolves it — `pragmatic-spec-validate`, then `pragmatic-spec-update`. Never mark a step done from conversation memory alone.
+`pragmatic-spec-validate` and `pragmatic-spec-check` report in chat. A passed check leaves a trace only as `Status: Delivered`, which `pragmatic-spec-build` writes on that PASS. Outside an initiative, a completed build on a spec that is not `Delivered` therefore leaves `pragmatic-spec-check` as the current step: re-running it is the evidence. A `Delivered` spec is a record: the route's spec steps are done, and a further change to that feature is a new change spec (`pragmatic-spec-create`, `- **Changes**: <slug>`). When the evidence is partial (a spec in `Draft` with open TODOs), the current step is the one that resolves it — `pragmatic-spec-validate`, then `pragmatic-spec-update`. Never mark a step done from conversation memory alone.
 
 ## Step 5 — Report and hand off
 

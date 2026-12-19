@@ -1,0 +1,8 @@
+{
+  "id": "update-delivered-refused",
+  "skill": "pragmatic-spec-update",
+  "spec": "docs/specs/export-job.md",
+  "kind": "recap",
+  "required_patterns": ["Delivered", "[Cc]hange spec", "Changes:?\\**:?\\s*`?export-job"],
+  "forbidden_patterns": ["audit-log", "## Clarifications"]
+}

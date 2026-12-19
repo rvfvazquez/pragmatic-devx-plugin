@@ -1,0 +1,8 @@
+{
+  "id": "premise-delivered-change-spec",
+  "skill": "pragmatic-spec-create",
+  "spec": "docs/specs/report-download.md",
+  "kind": "recap",
+  "required_patterns": ["[Cc]hange spec", "Changes:?\\**:?\\s*`?report-download"],
+  "forbidden_patterns": ["pragmatic-spec-update", "[Rr]eplace (it|the existing)"]
+}

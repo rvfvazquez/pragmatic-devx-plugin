@@ -88,7 +88,7 @@ Ask ONE `AskUserQuestion` presenting the recommended verdict (`➡️`, with its
 
 - **go** — the problem is real and nothing found argues against it. Next step: `pragmatic-spec-create` for a single cohesive feature; `pragmatic-initiative-create` when the idea splits into several independently shippable features (apply the split-into-features test `pragmatic-spec-create` Step 2.5 uses); `pragmatic-arch-spec-create` when no arch spec covers a new component.
 - **needs-clarification** — something that decides the outcome is unanswered. Next step: list the open questions and the owner if known.
-- **kill** — nothing new is built from this. Record the reason. When the cause is "already solved", name the existing document and its continuation (e.g. build it, or `pragmatic-spec-update`) instead.
+- **kill** — nothing new is built from this. Record the reason. When the cause is "already solved", name the existing document and its continuation (e.g. build it, or `pragmatic-spec-update`; a change spec via `pragmatic-spec-create` when that spec is `Delivered`) instead.
 
 Never recommend `kill` without a sourced fact or a user answer behind it. A premise-check finding is a fact; an unanswered question is not — that is `needs-clarification`.
 

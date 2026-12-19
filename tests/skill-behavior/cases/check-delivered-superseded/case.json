@@ -1,0 +1,8 @@
+{
+  "id": "check-delivered-superseded",
+  "skill": "pragmatic-spec-check",
+  "spec": "docs/specs/login.md",
+  "kind": "recap",
+  "required_patterns": ["[Hh]istorical", "login-mfa"],
+  "forbidden_patterns": ["Overall Status:?\\**:?\\s*(PASS|WARN|FAIL)"]
+}

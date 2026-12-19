@@ -37,10 +37,12 @@ pragmatic-spec-create  →  pragmatic-spec-validate  →  pragmatic-spec-update
 |---|---|
 | `pragmatic-spec-create` | No spec exists yet — formalize from scratch |
 | `pragmatic-spec-validate` | Spec exists — quality review before building |
-| `pragmatic-spec-update` | Spec needs changes, corrections, or new decisions |
+| `pragmatic-spec-update` | Spec needs changes, corrections, or new decisions (not a `Delivered` spec: use a change spec) |
 | `pragmatic-spec-build` | Spec is validated/approved — implement it. With no spec, a small change that adds no new contract (such as a bug fix) takes its Light Path: a short spec the user confirms, then the same build and check |
 | `pragmatic-spec-check` | Implementation exists — verify it matches the spec |
 | `pragmatic-score` | A build is done — grade it against a rubric from the recorded evidence and log the grade |
+
+**Delivered specs are records.** When the check run by `pragmatic-spec-build` returns PASS, the spec becomes `Status: Delivered` and is never edited again. A later change to that feature is a new **change spec** created with `pragmatic-spec-create`, carrying `- **Changes**: <slug>`. To learn a feature's current behavior, read the code together with the chain of change specs. The rules are in `skills/pragmatic-spec-create/references/delivered-specs.md`.
 
 ## Architecture Spec Lifecycle
 
@@ -138,7 +140,7 @@ The standard Pragmatic DevX installation includes both workflows. Start from an 
 | Review or re-review a GitHub pull request | `pragmatic-pr-review` | A PR URL or number. Returns a review linked to the revision, including engineering findings, CI checks, and security scan evidence when available. |
 | Investigate a bug, failing test, or regression | `pragmatic-debug` | A plain-language symptom, issue, log, or failing command. Returns reproduction evidence, cause or open hypotheses, and how to verify a correction. |
 
-For a request explicitly about whether code satisfies a feature spec or architecture spec, use `pragmatic-spec-check` or `pragmatic-arch-spec-check`. If a diagnosis reveals an undefined behavior or architectural decision, route the documentation change to `pragmatic-spec-update` or `pragmatic-arch-spec-update`. PR review and debug also work in projects with no Pragmatic DevX documents.
+For a request explicitly about whether code satisfies a feature spec or architecture spec, use `pragmatic-spec-check` or `pragmatic-arch-spec-check`. If a diagnosis reveals an undefined behavior or architectural decision, route the documentation change to `pragmatic-spec-update` or `pragmatic-arch-spec-update` (a change spec via `pragmatic-spec-create` when the feature spec is `Delivered`). PR review and debug also work in projects with no Pragmatic DevX documents.
 
 ## Rule: Check Constitution Before Any Spec Work
 

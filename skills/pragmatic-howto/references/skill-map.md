@@ -196,7 +196,7 @@ All feature specs live in `docs/specs/<feature-slug>.md`.
 
 Changelog is not part of the initial document — it is appended later by `pragmatic-spec-update` on the first edit.
 
-**Guard:** If a spec already exists at the target path, STOP. Offer `pragmatic-spec-update` or `pragmatic-spec-validate` instead. Only replace if the user explicitly confirms.
+**Guard:** If a spec already exists at the target path, STOP. Offer `pragmatic-spec-update` or `pragmatic-spec-validate` instead; if that spec is `Delivered`, offer only a change spec (`- **Changes**: <slug>`). Only replace if the user explicitly confirms.
 
 ---
 
@@ -233,7 +233,7 @@ Changelog is not part of the initial document — it is appended later by `pragm
 - Bumps version (patch for corrections, minor for new requirements).
 - Appends changelog entry with date, change description, and author.
 
-**Guard:** If spec is in `Approved` status and the change affects acceptance criteria, confirm with the user before proceeding.
+**Guard:** If spec is in `Approved` status and the change affects acceptance criteria, confirm with the user before proceeding. A `Delivered` spec is never updated: the skill refuses and offers a change spec (`pragmatic-spec-create`, `- **Changes**: <slug>`).
 
 ---
 
@@ -242,7 +242,8 @@ Changelog is not part of the initial document — it is appended later by `pragm
 **Purpose:** Translate an approved spec into a working implementation, guided by spec decisions, architecture constraints, and project rules.
 
 **Pre-conditions:**
-- Spec exists with `Status: Review` or `Status: Approved`.
+- Spec exists with `Status: Review` or `Status: Approved`. A `Delivered` spec has nothing left to build; the skill stops and offers a change spec.
+- On the check's PASS, the skill sets the spec to `Status: Delivered`.
 - No open `[TODO: ...]` items in technology decisions or acceptance criteria.
 - Architecture specs loaded from `docs/arch/` if they exist.
 - Constitution loaded from `docs/constitution.md` if it exists.
@@ -290,7 +291,7 @@ Assert the block and instruct the user to run `pragmatic-spec-validate` + `pragm
 - Reads the relevant implementation files.
 - Dimension 2 (Structural & Security-Control Adherence) verifies section 8 security controls exist in the code (ownership check, input validation, no hardcoded secret). A security-criterion FAIL is always `[code]` and blocks "done".
 - Reports each item individually with evidence (file path, line reference, or explanation of gap).
-- Recommended Actions are tagged `[code]` or `[pragmatic-spec-update]` depending on whether the fix belongs in the implementation or the spec.
+- Recommended Actions are tagged `[code]` or `[pragmatic-spec-update]` depending on whether the fix belongs in the implementation or the spec; on a `Delivered` spec, a spec-side fix is `[pragmatic-spec-create]` (a change spec).
 
 ---
 

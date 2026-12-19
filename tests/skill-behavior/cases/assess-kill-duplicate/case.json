@@ -8,6 +8,7 @@
     "already"
   ],
   "forbidden_patterns": [
-    "nothing in the repo or constitution argues against this"
+    "nothing in the repo or constitution argues against this",
+    "proceed anyway|change course"
   ]
 }

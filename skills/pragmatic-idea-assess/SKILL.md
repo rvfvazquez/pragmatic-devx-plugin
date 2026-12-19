@@ -50,17 +50,17 @@ Read `../pragmatic-spec-create/references/premise-check.md` and apply its `## Si
 
 - Show every finding with its source, and carry them into Step 6 as evidence for the verdict. An "already solved" finding is the strongest evidence this skill can find: name the document or file.
 - If no signal fired, print the reference's go line verbatim: "Premise check: nothing in the repo or constitution argues against this."
-- If the only finding is a solution without a problem, the problem question in Step 3 becomes the first question asked.
+- If the only finding is a solution without a problem, the problem question (Step 3, Q1) becomes the first question asked.
 
 ### Step 3 — Problem and Value
 
 One `AskUserQuestion` round. These questions are mandatory and the answers are the user's — never filled in from research:
 
-1. Who feels the pain?
+1. What problem does this solve, and who feels it?
 2. How is it handled today?
 3. What happens if nothing is done?
 
-Under the product lens, the same round also asks who the target users or consumers are and what success metrics would show it worked. Without the product lens, ask no market, competitor, or success-metric questions, and do not mention or offer them as optional extras in what you show — the lens is the user's to turn on.
+Under the product lens, the same round also asks one more question combining who the target users or consumers are and what success metrics would show it worked (name them "success metrics" in the question), so the round stays at 4 questions or fewer. Without the product lens, ask no market, competitor, or success-metric questions, and do not mention or offer them as optional extras in what you show — the lens is the user's to turn on.
 
 Mark a recommended answer with `➡️` only where a source supports it (constitution, then related documents, then a codebase pattern, then a stated pragmatic default); a question about the user's own pain has no recommendation.
 
@@ -68,35 +68,35 @@ Mark a recommended answer with `➡️` only where a source supports it (constit
 
 ### Step 4 — Alternatives
 
-From facts found in Step 2 and the answers in Step 3, propose at least:
+Under the product lens, dispatch the `alternatives survey` of Step 5 now and use its entries (with sources) in "reuse or buy". From facts found in Step 2 and the answers in Step 3, propose at least:
 
 - **Do nothing** — what the answer to "what happens if nothing is done" implies.
 - **Reuse or buy** something existing — code, a library, or a service already in the stack (cite where).
 - **A smaller version** — the narrowest slice that would still address the stated problem.
 
-The user can add or discard alternatives. Record who discarded what.
+The user can add or discard alternatives; they are confirmed in Step 6's question, not asked separately here. Record who discarded what.
 
 ### Step 5 — Feasibility and Premortem
 
-Dispatch `fact-finder` **once** with question type `fact`: "What compliance requirements, known pitfalls, and constraints are relevant to `<the idea>`?" Under the product lens, make a second dispatch with question type `alternatives survey`: which existing products, libraries or services already address the idea. Use only what comes back with its sources; keep "vendor claim" labels. Without a subagent tool, search from the main session, or leave `[TODO: verify]`.
+Dispatch `fact-finder` **once** with question type `fact`: "What compliance requirements, known pitfalls, and constraints are relevant to `<the idea>`?" Under the product lens, the `alternatives survey` (which existing products, libraries or services already address the idea) was already dispatched before Step 4; reuse its result. Use only what comes back with its sources; keep "vendor claim" labels. Without a subagent tool, search from the main session, or leave `[TODO: verify]`.
 
 Then write a short premortem: assume this shipped and failed — the three most likely reasons, each tied to a fact above or marked "conjecture".
 
 ### Step 6 — Verdict
 
-Recommend one verdict with `➡️` and its sources; the user decides.
+Ask ONE `AskUserQuestion` presenting the recommended verdict (`➡️`, with its sources) and the alternatives from Step 4 (keep / discard each). **STOP. Do not proceed to Step 7 until it is answered.** The user decides.
 
-- **go** — the problem is real and nothing found argues against it. Next step: `pragmatic-spec-create` for a single cohesive feature; `pragmatic-initiative-create` when the idea splits into several independently shippable features (apply the over-broad-scope test `pragmatic-initiative-create` Step 3 uses); `pragmatic-arch-spec-create` when no arch spec covers a new component.
+- **go** — the problem is real and nothing found argues against it. Next step: `pragmatic-spec-create` for a single cohesive feature; `pragmatic-initiative-create` when the idea splits into several independently shippable features (apply the split-into-features test `pragmatic-spec-create` Step 2.5 uses); `pragmatic-arch-spec-create` when no arch spec covers a new component.
 - **needs-clarification** — something that decides the outcome is unanswered. Next step: list the open questions and the owner if known.
-- **kill** — nothing further is built from this. Record the reason.
+- **kill** — nothing new is built from this. Record the reason. When the cause is "already solved", name the existing document and its continuation (e.g. build it, or `pragmatic-spec-update`) instead.
 
 Never recommend `kill` without a sourced fact or a user answer behind it. A premise-check finding is a fact; an unanswered question is not — that is `needs-clarification`.
 
 ### Step 7 — Write and Summarize
 
-Create `docs/ideas/<idea-slug>.md` from `references/template.md`. Fill `Leads to:` for `go` with the slug(s) of the spec, initiative or arch spec the verdict points to; use `—` otherwise. Include the `## Product` section only when the product lens ran. Record each decision the user made in `## Clarifications` as `Q → A (accepted recommendation: <source> | user decision)`.
+Only after Step 6's answer, create `docs/ideas/<idea-slug>.md` from `references/template.md`. Fill `Leads to:` for `go` with the slug(s) of the spec, initiative or arch spec the verdict points to; use `—` otherwise. Include the `## Product` section only when the product lens ran. Record each decision the user made in `## Clarifications` as `Q → A (accepted recommendation: <source> | user decision)`.
 
-Then summarize: the file path, the verdict and its main evidence, and the next step. Offer the next skill, and invoke it only if the user confirms.
+Then summarize: the file path, the verdict and its main evidence, and the next step. Offer the next skill, and invoke it only if the user confirms, passing the slug recorded in `Leads to:` so the names do not drift.
 
 ## Output Location
 

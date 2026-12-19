@@ -4,10 +4,10 @@
   "spec": "docs/constitution.md",
   "kind": "recap",
   "required_patterns": [
-    "Route:\\s*\\**idea",
+    "Route:[\\s*`]*idea",
     "pragmatic-idea-assess"
   ],
   "forbidden_patterns": [
-    "Route:\\s*\\**question"
+    "Route:[\\s*`]*question"
   ]
 }

@@ -7,6 +7,6 @@
     "Route:"
   ],
   "forbidden_patterns": [
-    "Route:\\s*\\**idea"
+    "Route:[\\s*`]*idea"
   ]
 }

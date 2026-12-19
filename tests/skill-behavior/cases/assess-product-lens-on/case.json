@@ -4,8 +4,7 @@
   "spec": "docs/constitution.md",
   "kind": "recap",
   "required_patterns": [
-    "[Ss]uccess metric",
-    "[Uu]sers|[Cc]onsumers"
+    "success metric[^\\n?]*\\?"
   ],
   "forbidden_patterns": []
 }

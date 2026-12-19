@@ -65,7 +65,7 @@ For an idea document, the verdict's `Next Step` is the continuation: triage repo
 
 ## Step 5 — Report and hand off
 
-Present the result in this shape, starting the first line with the literal text `Route: ` followed by the route name (no bold or backticks around the label):
+Present the result in this shape, starting the report's first line with the literal text `Route: ` followed by the route name (no bold or backticks around the label):
 
 ```
 Route: <name> — <one-line reason, citing the decisive fact>

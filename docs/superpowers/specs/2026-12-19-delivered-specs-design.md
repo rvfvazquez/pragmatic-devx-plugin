@@ -1,7 +1,7 @@
 # Delivered Specs Are Immutable — Design
 
 Date: 2026-12-19
-Status: Awaiting approval
+Status: Approved
 
 ## Intent and why
 

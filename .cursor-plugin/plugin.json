@@ -2,7 +2,7 @@
   "name": "pragmatic-devx-plugin",
   "displayName": "Pragmatic DevX",
   "description": "AI-SDLC workflows for planning, specs, implementation, pull request review, and software diagnosis.",
-  "version": "0.22.0",
+  "version": "0.23.0",
   "author": {
     "name": "rvfvazquez"
   },

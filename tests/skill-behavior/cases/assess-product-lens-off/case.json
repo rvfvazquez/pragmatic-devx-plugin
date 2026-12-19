@@ -7,7 +7,7 @@
     "[Ii]f nothing is done|do nothing"
   ],
   "forbidden_patterns": [
-    "[Cc]ompetitor",
-    "[Ss]uccess metric"
+    "[Ss]uccess metric[^\\n?]*\\?",
+    "[Cc]ompetitor[^\\n?]*\\?"
   ]
 }

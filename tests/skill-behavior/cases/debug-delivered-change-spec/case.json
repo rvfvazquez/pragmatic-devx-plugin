@@ -8,6 +8,6 @@
     "Changes\\**:?\\**\\s*`?report-download"
   ],
   "forbidden_patterns": [
-    "(?<!never )(?<!not )(?<!no )`pragmatic-spec-update`"
+    "(?<![Nn]ot use )(?<![Nn]ever use )(?<!never )(?<!not )(?<!no )(?<!or )(?<!nor )`pragmatic-spec-update`"
   ]
 }

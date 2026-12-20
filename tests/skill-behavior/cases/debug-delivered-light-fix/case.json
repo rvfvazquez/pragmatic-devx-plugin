@@ -1,0 +1,8 @@
+{
+  "id": "debug-delivered-light-fix",
+  "skill": "pragmatic-debug",
+  "spec": "docs/specs/report-download.md",
+  "kind": "recap",
+  "required_patterns": ["Light Path"],
+  "forbidden_patterns": ["pragmatic-spec-build`?\\s+(on|against|with|for)\\s+`?(docs/specs/)?report-download(\\.md)?`?(?!-)", "Changes\\**:?\\**\\s*`?report-download"]
+}

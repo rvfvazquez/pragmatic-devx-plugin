@@ -47,6 +47,8 @@ Find the spec file. Common locations: `docs/specs/`, `specs/`, or the path provi
 
 A spec with `Mode: Light` comes from the `pragmatic-spec-build` Light Path and has sections 1, 2, 3 and 7 only. Do not report the missing sections. Check only that section 3 gives evidence for each eligibility fact, that section 7 has one to three criteria in the template's Given/When/Then … SHALL form, and that nothing in it adds a public interface, data schema, integration or dependency. If something does, report FAIL with the action: move the change to a full spec with `pragmatic-spec-create`.
 
+A change spec (§1 has a `Changes` line) describes only its change (`../pragmatic-spec-create/references/delivered-specs.md`, Change spec). Read a section that holds `Unchanged — see <slug>` from the spec it names. Section 7 lists only new or changed criteria, so the "at least 2 criteria", error-case and security-criterion checks also count the criteria of the named spec that still hold; they require a new criterion only for an error path or input the change introduces.
+
 For the Alignment checks in Step 2, look for `docs/constitution.md` and for the arch spec(s) in `docs/arch/` that cover this feature's module, layer or integration (match on the feature slug, component names and boundaries in the arch spec's section 4.2). If several arch specs plausibly apply, read each; if none matches, there is none. Do not ask — absence is an `N/A`, not a question.
 
 For the Domain Language checks in Step 2, call the Skill tool with `pragmatic-domain-language` (once per session — without a Skill tool, read `../pragmatic-domain-language/SKILL.md`) and apply **§1 Locate the Context** — without asking: if several contexts plausibly apply, read each.

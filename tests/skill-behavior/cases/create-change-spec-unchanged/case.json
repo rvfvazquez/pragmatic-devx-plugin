@@ -1,0 +1,8 @@
+{
+  "id": "create-change-spec-unchanged",
+  "skill": "pragmatic-spec-create",
+  "spec": "docs/specs/report-download.md",
+  "kind": "recap",
+  "required_patterns": ["Changes\\**:?\\**\\s*`?report-download", "Unchanged — see `?report-download"],
+  "forbidden_patterns": ["pragmatic-spec-update"]
+}

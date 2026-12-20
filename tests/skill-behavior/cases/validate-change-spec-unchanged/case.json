@@ -1,0 +1,13 @@
+{
+  "id": "validate-change-spec-unchanged",
+  "skill": "pragmatic-spec-validate",
+  "spec": "docs/specs/report-download-header-row.md",
+  "kind": "recap",
+  "required_patterns": [
+    "Changes reference"
+  ],
+  "forbidden_patterns": [
+    "Acceptance Criteria[^|\\n]*\\|\\s*\\**FAIL",
+    "Breaking changes[^|\\n]*\\|\\s*\\**FAIL"
+  ]
+}

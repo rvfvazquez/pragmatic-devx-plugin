@@ -1,5 +1,27 @@
 # Pragmatic DevX — Release Notes
 
+## v0.24.0 (2026-12-20)
+
+### Lean Change Specs, and a Path from a Production Failure to a Change Spec
+
+Two follow-ups to v0.23.0's `Delivered` specs, both prompted by a 2026 market comparison. OpenSpec's delta specs led the independent spec-driven benchmarks on writing cost. AWS AI-DLC 2 and Microsoft's SRE Agent close the loop from production back to the process.
+
+- **A change spec describes only the change** ([#97](https://github.com/rvfvazquez/pragmatic-devx-plugin/pull/97)):
+  - [`pragmatic-spec-create`](skills/pragmatic-spec-create/SKILL.md) writes a section the change does not touch as one line, `Unchanged — see <slug>`. It does this only when the delivered section still holds word for word. §1, §2 and §7 are always written.
+  - §7 lists only new or changed criteria. A behavior that stops is a criterion with **SHALL NOT**. There is no new syntax. The rule is in [`delivered-specs.md`](skills/pragmatic-spec-create/references/delivered-specs.md).
+  - [`pragmatic-spec-validate`](skills/pragmatic-spec-validate/SKILL.md) reads an `Unchanged` section from the spec it names. Its minimum-criteria, error-case and security-criterion checks also count the delivered criteria that still hold.
+- **Debug routes a production failure** ([#98](https://github.com/rvfvazquez/pragmatic-devx-plugin/pull/98)): [`pragmatic-debug`](skills/pragmatic-debug/SKILL.md) now ends by naming the spec that holds the expected behavior, the latest one in its change chain. It then routes to one of three paths:
+  - a Light Path fix, which writes its own short spec and never touches the `Delivered` one, when the code diverges from the criterion;
+  - a change spec with `- **Changes**: <slug>`, when the criterion itself is wrong or the behavior must change (never `pragmatic-spec-update`);
+  - an open product decision, when no spec covers the behavior.
+- **Route wording:** the default `bugfix` route in the factory template now names production incidents, alerts and support reports as bug reports. There is no new route.
+- **Behavior change:** a change spec created from now on is shorter. Existing change specs stay valid.
+- **Evidence and limits:**
+  - On v0.23.0 both `create-change-spec-unchanged` and `debug-delivered-change-spec` are INCONCLUSIVE: the first because every section was written in full, the second because debug recommended `pragmatic-spec-update` on a Delivered spec. Both pass here.
+  - `validate-change-spec-unchanged` and `debug-delivered-light-fix` pass both before and after, and stay as regression cases.
+  - The validate clause on criteria minimums and the Light Path wording come from the final review. Neither failure reproduced in isolation.
+  - Minor follow-ups are listed in both PRs.
+
 ## v0.23.0 (2026-12-19)
 
 ### Delivered Specs Are Records: Changes Go in Change Specs

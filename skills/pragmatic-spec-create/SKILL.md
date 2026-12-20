@@ -53,7 +53,7 @@ Before anything else, determine the `<feature-slug>` from the user's message and
 If the file **exists** and its `Status` is `Delivered`, do not offer to replace or update it. A delivered spec is a record, and a change to the feature is a new spec (`references/delivered-specs.md`, Change spec):
 > "`docs/specs/<feature-slug>.md` is **Delivered**, a record of a change already built. To change this feature, I will create a change spec at `docs/specs/<feature-slug>-<short-change>.md` with `- **Changes**: <feature-slug>`. Shall I continue with the change spec, or stop?"
 
-**STOP** until the user chooses. On "continue", use the new slug and carry the `Changes` line into §1. This branch applies on every invocation, including one with `premise-check=skip`, because this pre-condition is not part of the premise check.
+**STOP** until the user chooses. On "continue", use the new slug, carry the `Changes` line into §1, and write the spec as a change spec: only the change, per `references/delivered-specs.md` (Change spec). This branch applies on every invocation, including one with `premise-check=skip`, because this pre-condition is not part of the premise check.
 
 If the file **exists** with any other status:
 > "A spec already exists at `docs/specs/<feature-slug>.md`. This skill will **replace** it. Did you mean to:
@@ -98,7 +98,7 @@ Quick lean pass or full discovery interview for this spec?
 2. Full — the complete interview below. Best for a new subsystem or anything touching multiple integrations.
 ```
 
-Record the choice. **Lean mode changes how many questions get asked — it never changes what the generated document must contain.** Every section of `references/template.md` is still filled in full, and the Step 4.6 Final Consistency Check and every `pragmatic-spec-validate` gate apply identically in both modes.
+Record the choice. **Lean mode changes how many questions get asked — it never changes what the generated document must contain.** Every section of `references/template.md` is still filled in full (in a change spec, `Unchanged — see <slug>` fills a section the change does not touch), and the Step 4.6 Final Consistency Check and every `pragmatic-spec-validate` gate apply identically in both modes.
 
 **If Lean was chosen:** skip Step 2.5 (Scope Validation) unless the description itself obviously spans multiple subsystems even without deeper questioning, and skip Step 4.5 (Follow-up Round for Dependent Decisions) — resolve any dependent decision using the same recommendation-priority order Step 4 already uses (constitution → codebase pattern → pragmatic default) instead of asking.
 
@@ -340,6 +340,7 @@ If the directory `docs/specs/` does not exist, create it before writing the file
 Create the file at `docs/specs/<feature-slug>.md` using the full template in `references/template.md`.
 
 Fill every section with concrete content:
+- In a change spec (§1 has a `Changes` line), write only the change: a section the change does not touch is the one line `Unchanged — see <slug>`, and §7 lists only new or changed criteria, with **SHALL NOT** for behavior that stops (`references/delivered-specs.md`, Change spec)
 - Capture all technology decisions made in Step 4 in section **5. Technology Decisions**, including the **Test seam** row
 - If the feature has no testable behavior of its own (pure documentation or configuration), set the Test seam row to `N/A — <reason>` rather than inventing one
 - Use `[TODO: decide — <options>]` for choices the user marked as undecided, listing the options discussed

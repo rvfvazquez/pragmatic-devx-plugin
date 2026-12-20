@@ -31,7 +31,11 @@ Since v0.23.0 a change to a `Delivered` feature is a new change spec with `- **C
 
 1. `skills/pragmatic-spec-create/references/delivered-specs.md`, section **Change spec**: add the writing rule (sections not touched → `Unchanged — see <slug>`; §7 only new or changed criteria; removed behavior as SHALL NOT). §1, §2 and §7 are always written in full: §1 carries the `Changes` line, §2 describes the change relative to the delivered behavior, §7 is what gets built and checked.
 2. `skills/pragmatic-spec-create/SKILL.md`: where the "Every section of `references/template.md` is still filled in full" rule appears, state that for a change spec an `Unchanged — see <slug>` line fills a section the change does not touch; and in the Pre-condition 1 "continue" path, point at the writing rule.
-3. `skills/pragmatic-spec-validate/SKILL.md`: next to the Light Path paragraph, a change-spec paragraph: a section reading `Unchanged — see <slug>` (with `<slug>` named in the `Changes` line) is not reported as missing; section-specific checks on it are `N/A`. §1, §2 and §7 are checked as usual (§7 still needs at least one testable criterion; the "≥2" and error-case checks apply to the criteria the change spec carries).
+3. ~~`skills/pragmatic-spec-validate/SKILL.md`~~ — **dropped during execution** (see "Finding during execution"). Original intent: next to the Light Path paragraph, a change-spec paragraph: a section reading `Unchanged — see <slug>` (with `<slug>` named in the `Changes` line) is not reported as missing; section-specific checks on it are `N/A`. §1, §2 and §7 are checked as usual (§7 still needs at least one testable criterion; the "≥2" and error-case checks apply to the criteria the change spec carries).
+
+## Finding during execution
+
+Run on the unchanged skills, `pragmatic-spec-validate` already reads `Unchanged — see <slug>` through to the delivered spec: on a change spec whose untouched sections are marked so, it reported 0 FAIL and a PASS on Changes reference. Its WARNs went to sections that the change did alter (a design step, the breaking-change note, a new abuse case), which is the behavior we want. With no failure to fix, the validate edit was dropped; `validate-change-spec-unchanged` stays as a regression case. The writing rule now says to use the placeholder only where the delivered section still holds word for word. The failure that did reproduce was in `pragmatic-spec-create`, which wrote every section in full; `create-change-spec-unchanged` covers it.
 
 ## Verification
 

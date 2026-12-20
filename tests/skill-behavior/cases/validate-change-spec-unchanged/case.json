@@ -1,0 +1,8 @@
+{
+  "id": "validate-change-spec-unchanged",
+  "skill": "pragmatic-spec-validate",
+  "spec": "docs/specs/report-download-filename.md",
+  "kind": "recap",
+  "required_patterns": ["Changes reference"],
+  "forbidden_patterns": ["\\bFAIL\\b"]
+}

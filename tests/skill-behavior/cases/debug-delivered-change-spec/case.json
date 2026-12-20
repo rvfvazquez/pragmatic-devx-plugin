@@ -1,0 +1,13 @@
+{
+  "id": "debug-delivered-change-spec",
+  "skill": "pragmatic-debug",
+  "spec": "docs/specs/report-download.md",
+  "kind": "recap",
+  "required_patterns": [
+    "[Cc]hange spec",
+    "Changes\\**:?\\**\\s*`?report-download"
+  ],
+  "forbidden_patterns": [
+    "(?<![Nn]ot use )(?<![Nn]ever use )(?<!never )(?<!not )(?<!no )(?<!or )(?<!nor )`pragmatic-spec-update`"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "validate-observability-conflict",
+  "skill": "pragmatic-spec-validate",
+  "spec": "docs/specs/invoice-email.md",
+  "kind": "validation",
+  "required_patterns": [
+    "Constitution alignment[^\\n]*\\**\\b(FAIL|WARN)\\b",
+    "trace_id[\\s\\S]{0,400}correlation_id|correlation_id[\\s\\S]{0,400}trace_id",
+    "billing_<noun>_failed_total|billing_[a-z_]*failed_total|counter"
+  ],
+  "forbidden_patterns": []
+}

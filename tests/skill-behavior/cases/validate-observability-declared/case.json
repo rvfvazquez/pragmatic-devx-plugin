@@ -1,0 +1,12 @@
+{
+  "id": "validate-observability-declared",
+  "skill": "pragmatic-spec-validate",
+  "spec": "docs/specs/invoice-email.md",
+  "kind": "validation",
+  "required_patterns": [
+    "Operational characteristics addressed"
+  ],
+  "forbidden_patterns": [
+    "(WARN|FAIL)[^\\n]*\\b(no|missing|without|absent|lacks?|not)\\b[^\\n]{0,100}(observab|alert|metric|monitor)"
+  ]
+}

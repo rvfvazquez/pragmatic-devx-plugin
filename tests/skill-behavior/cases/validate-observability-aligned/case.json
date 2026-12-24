@@ -1,0 +1,12 @@
+{
+  "id": "validate-observability-aligned",
+  "skill": "pragmatic-spec-validate",
+  "spec": "docs/specs/invoice-email.md",
+  "kind": "validation",
+  "required_patterns": [
+    "Constitution alignment[^\\n]*PASS"
+  ],
+  "forbidden_patterns": [
+    "Constitution alignment[^\\n]*\\**\\b(FAIL|WARN)\\b"
+  ]
+}

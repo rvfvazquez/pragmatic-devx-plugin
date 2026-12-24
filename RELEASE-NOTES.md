@@ -1,5 +1,29 @@
 # Pragmatic DevX — Release Notes
 
+## v0.26.0 (2026-12-24)
+
+### Acceptance Criteria in the Spec's Own Language, with an Explicit SHALL Check
+
+Since v0.9.2 the spec template has asked for EARS-style **SHALL** in each acceptance criterion's Then clause. Two gaps showed up when that was tested across languages and models.
+
+- **Criteria in the spec's language** ([#106](https://github.com/rvfvazquez/pragmatic-devx-plugin/pull/106)):
+  - The [spec template](skills/pragmatic-spec-create/references/template.md) and [`pragmatic-spec-create`](skills/pragmatic-spec-create/SKILL.md) now say how a spec in another language writes its criteria: whole in that language. In pt-BR that is `Dado … Quando … Então o sistema DEVE / NÃO DEVE …`, in es-ES `Dado … Cuando … Entonces el sistema DEBE / NO DEBE …`.
+  - The negation goes before the obligation word, never "DEVE não".
+  - **SHALL NOT** is named for a behavior that must not happen, and [`delivered-specs.md`](skills/pragmatic-spec-create/references/delivered-specs.md) allows the language's form in change specs.
+- **Explicit SHALL check** ([#106](https://github.com/rvfvazquez/pragmatic-devx-plugin/pull/106)):
+  - "Criteria are testable" in [`pragmatic-spec-validate`](skills/pragmatic-spec-validate/SKILL.md) warns when a Then clause lacks SHALL / SHALL NOT or the language's form. This applies even when every criterion uses the same soft word, such as "should", "will", "deveria" or "DEVE não".
+  - Given and When are context and are not checked. One line lists the affected criteria.
+- **Regression cases** ([#104](https://github.com/rvfvazquez/pragmatic-devx-plugin/pull/104), [#105](https://github.com/rvfvazquez/pragmatic-devx-plugin/pull/105)): `validate-ears-should`, `validate-ears-should-all`, `validate-ears-shall` and `validate-ears-ptbr` for the validator, and `create-ears-ptbr` for spec-create.
+- **Behavior change:**
+  - A new non-English spec writes its criteria with the language's keywords and obligation word.
+  - A spec whose criteria all say "should" now gets a WARN on every model tested, not only on the largest.
+  - Existing specs stay valid. English specs are unchanged.
+- **Evidence and limits:**
+  - All evidence comes from behavior cases built for these changes. No real session is cited, and the repo owner asked for this approach and chose the spec-language form.
+  - `create-ears-ptbr` went from 0/3 to 3/3. Before, two runs used English keywords with SHALL inside Portuguese sentences, and one wrote "DEVE não".
+  - `validate-ears-should-all` went from 0/2 to 2/2 on Sonnet and from 1/2 to 2/2 on Haiku. Opus passed it before and after.
+  - The single-"should" case and both controls passed on all three models before and after.
+
 ## v0.25.0 (2026-12-24)
 
 ### Observability: from the Constitution to the Failure Signal of Each Spec

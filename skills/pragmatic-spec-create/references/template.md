@@ -136,6 +136,7 @@ Each criterion must follow **Given/When/Then** format and be specific enough to 
     - **Enumeration** — a caller probes sequential or guessable `id`s / emails and tells valid from invalid apart by a different status code, error body, or response time
     - **Replay** — a caller captures a valid request (or token) and resends it to repeat an effect that should happen only once
     - **Injection** — untrusted input is interpolated into a query, command, path, or template instead of being passed as a bound parameter
+- **Observability** — required when the feature has a failure no caller sees: background or scheduled work, a queue consumer, a retry that can run out, a call to an external service. Name the signal that shows it failed (a log event, a metric, an alert) and who or what notices it. Otherwise write `N/A — <reason>` (e.g. `N/A — synchronous; every failure is returned to the caller`). Name the signal, not the tool: the project's platform comes from the constitution.
 - **Dependencies and integrations**
 - **Breaking changes (if any)**
 

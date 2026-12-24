@@ -1,6 +1,6 @@
 {
   "name": "pragmatic-devx-plugin",
   "description": "AI-SDLC workflows for planning, specs, implementation, pull request review, and software diagnosis.",
-  "version": "0.24.0",
+  "version": "0.25.0",
   "contextFileName": "GEMINI.md"
 }

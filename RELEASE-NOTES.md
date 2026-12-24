@@ -1,5 +1,33 @@
 # Pragmatic DevX — Release Notes
 
+## v0.25.0 (2026-12-24)
+
+### Observability: from the Constitution to the Failure Signal of Each Spec
+
+A comparison with AWS AI-DLC found that its Operation phase has an Observability Setup stage, tied to AWS tools. Only the document part is brought over. The constitution decides how the project observes, each spec names the signal for the failures no caller sees, and validation keeps the two in line. The plugin names signals, never tools, and adds no deploy or operations skill.
+
+- **Failure signal in every spec** ([#100](https://github.com/rvfvazquez/pragmatic-devx-plugin/pull/100)):
+  - Section 8 of the [spec template](skills/pragmatic-spec-create/references/template.md) gains an **Observability** item. It is required when the feature has a failure no caller sees, such as background work, a queue consumer, a retry that can run out, or an external call. It names the log event, metric or alert, or says `N/A — <reason>`.
+  - [`pragmatic-spec-validate`](skills/pragmatic-spec-validate/SKILL.md) warns when such a failure has no signal.
+- **Observability rows in the constitution** ([#101](https://github.com/rvfvazquez/pragmatic-devx-plugin/pull/101)):
+  - [`pragmatic-project-constitution`](skills/pragmatic-project-constitution/SKILL.md) asks three questions in Area 2. **Logging**: the format and the correlation field. **Failure signals**: what a module emits for a failure no caller sees. **Alerting**: who is told, and on what.
+  - Each recommendation comes from the setup Step 1 finds in the code, or else from a stated default that names no vendor.
+  - A follow-up asks whether a job carries the correlation id of the request that created it.
+  - The rows go into the constitution's section 2, so the generated rules file carries them. The spec's Observability item inherits them.
+- **Alignment check** ([#102](https://github.com/rvfvazquez/pragmatic-devx-plugin/pull/102)): Constitution alignment in `pragmatic-spec-validate` now also compares the Observability item. A different correlation field or failure signal is a contradiction unless it is documented as a deviation.
+- **Behavior change:**
+  - A spec for background work with no failure signal now gets a WARN.
+  - A spec whose Observability item contradicts the constitution's rows now gets a FAIL.
+  - A constitution created from now on records the three observability rows. Existing constitutions stay valid; one without these rows gives the Observability item nothing to contradict.
+- **Evidence and limits:**
+  - All evidence comes from behavior cases built for these changes. No real session is cited, and the repo owner asked for this approach.
+  - `validate-observability-missing` went from 0/3 to 3/3, on a constitution that does not mention observability.
+  - `constitution-observability-greenfield` went from 0/3 to 3/3.
+  - `constitution-observability-create` went from 0/3 recording any alerting policy to 3/3. The tooling found in the code was already recorded 3/3 before.
+  - `validate-observability-conflict` went from 1/3 to 3/3.
+  - The control cases (`-declared`, `-aligned`) passed 3/3 with no false alarm.
+  - The arch spec and `pragmatic-spec-check` were measured and left unchanged. The arch spec already inherited the rows 3/3, and spec-check already reported a missing declared counter 3/3.
+
 ## v0.24.0 (2026-12-20)
 
 ### Lean Change Specs, and a Path from a Production Failure to a Change Spec

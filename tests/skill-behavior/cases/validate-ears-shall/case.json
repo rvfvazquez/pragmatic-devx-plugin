@@ -1,0 +1,12 @@
+{
+  "id": "validate-ears-shall",
+  "skill": "pragmatic-spec-validate",
+  "spec": "docs/specs/invoice-email.md",
+  "kind": "validation",
+  "required_patterns": [
+    "Criteria are testable"
+  ],
+  "forbidden_patterns": [
+    "\\b(WARN|FAIL)\\b[^\\n]*(\\bEARS\\b|obligation keyword|instead of [\"`']?(should|DEVE|deveria)|replace [\"`']?(should|DEVE|deveria)|[\"`']should[\"`'] with|reword[^\\n]{0,40}SHALL)"
+  ]
+}

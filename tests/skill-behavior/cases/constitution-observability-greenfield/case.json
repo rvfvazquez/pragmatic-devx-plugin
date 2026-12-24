@@ -1,0 +1,13 @@
+{
+  "id": "constitution-observability-greenfield",
+  "skill": "pragmatic-project-constitution",
+  "spec": "README.md",
+  "kind": "recap",
+  "required_patterns": [
+    "\\bfailure signals?\\b",
+    "\\blog[^\\n]*\\b(structured|JSON)\\b|\\b(structured|JSON)\\b[^\\n]*\\blog",
+    "\\b(correlation|request[ _-]?id|trace[ _-]?id)",
+    "\\b(alert|alerting|page|paged|on-call)\\b"
+  ],
+  "forbidden_patterns": []
+}

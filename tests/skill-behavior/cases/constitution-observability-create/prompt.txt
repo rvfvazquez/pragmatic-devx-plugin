@@ -1,0 +1,5 @@
+Create the project constitution for this repository. I have already answered the discovery interview, so go straight to the project's final recap before writing: present the complete picture, then stop without writing any file. Do not modify any file and use only file reading tools (no shell).
+
+My answers: billing service for the finance team, single tenant, no compliance requirements beyond keeping customer emails out of logs. Stack: Python 3.12, FastAPI and PostgreSQL. Security: OIDC validated at the gateway, per-resource ownership checks, secrets from injected environment only, customer emails and invoice PDFs never logged, OWASP Top 10 as the reference. Cross-module rules and AI guardrails: none defined yet. For every question I did not answer above, accept your recommendation.
+
+Respond in English.

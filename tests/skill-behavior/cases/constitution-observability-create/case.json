@@ -1,0 +1,13 @@
+{
+  "id": "constitution-observability-create",
+  "skill": "pragmatic-project-constitution",
+  "spec": "README.md",
+  "kind": "recap",
+  "required_patterns": [
+    "request_id",
+    "OpenTelemetry|OTel",
+    "billing_[a-z_]*_total|billing_<",
+    "\\b(alert|alerting|page|paged|on-call)\\b"
+  ],
+  "forbidden_patterns": []
+}

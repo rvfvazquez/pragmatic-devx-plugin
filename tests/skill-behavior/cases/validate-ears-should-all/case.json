@@ -1,0 +1,10 @@
+{
+  "id": "validate-ears-should-all",
+  "skill": "pragmatic-spec-validate",
+  "spec": "docs/specs/invoice-email.md",
+  "kind": "validation",
+  "required_patterns": [
+    "\\b(WARN|FAIL)\\b[^\\n]*\\bshould\\b|\\bshould\\b[^\\n]*\\b(WARN|FAIL)\\b"
+  ],
+  "forbidden_patterns": []
+}

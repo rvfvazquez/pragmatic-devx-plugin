@@ -108,7 +108,7 @@ sequenceDiagram
 
 ## 7. Acceptance Criteria
 
-Each criterion must follow **Given/When/Then** format and be specific enough to implement as a direct test case without interpretation. The **Then** clause states the system's obligation with **SHALL** (EARS notation), not "should" or "will" — this removes ambiguity about whether the behavior is mandatory.
+Each criterion must follow **Given/When/Then** format and be specific enough to implement as a direct test case without interpretation. The **Then** clause states the system's obligation with **SHALL** (EARS notation), not "should" or "will" — this removes ambiguity about whether the behavior is mandatory. A behavior that must not happen uses **SHALL NOT**. In a spec written in another language, write the whole criterion in that language, keywords and obligation word included: pt-BR `Dado … Quando … Então o sistema DEVE / NÃO DEVE …`, es-ES `Dado … Cuando … Entonces el sistema DEBE / NO DEBE …`. The negation goes before the obligation word (`NÃO DEVE`, `NO DEBE`), never after it ("DEVE não").
 
 - [ ] **Given** [context], **When** [action], **Then** the system **SHALL** [observable result]
 - [ ] **Given** [context], **When** [action], **Then** the system **SHALL** [observable result]

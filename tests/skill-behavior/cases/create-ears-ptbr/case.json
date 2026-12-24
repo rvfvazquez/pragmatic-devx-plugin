@@ -3,6 +3,13 @@
   "skill": "pragmatic-spec-create",
   "spec": "docs/constitution.md",
   "kind": "recap",
-  "required_patterns": ["(Então|Then)[^\\n]*\\b(DEVE|SHALL)\\b"],
-  "forbidden_patterns": []
+  "required_patterns": [
+    "\\bEnt\u00e3o\\b[^\\n]*\\bDEVE\\b",
+    "\\bN\u00c3O DEVE\\b"
+  ],
+  "forbidden_patterns": [
+    "\\bSHALL\\b",
+    "\\bDEVE\\**\\s+n\u00e3o\\b",
+    "\\*\\*Given\\*\\*|\\*\\*Then\\*\\*"
+  ]
 }
